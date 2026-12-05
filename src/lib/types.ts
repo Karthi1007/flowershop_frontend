@@ -48,7 +48,7 @@ export type Order = {
   _id: string;
   orderNumber: string;
   customer: { name: string; phone: string; email?: string };
-  shippingAddress: { line1: string; line2?: string; city: string; state?: string; pincode: string };
+  shippingAddress: { line1: string; unit?: string; building?: string; city: string; postalCode: string };
   deliveryDate?: string;
   deliverySlot?: string;
   giftMessage?: string;

@@ -12,13 +12,52 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "deepavali-thaipusam-flowers-singapore-guide",
+    title: "Deepavali & Thaipusam Flowers in Singapore: A Festive Guide",
+    description: "Which flowers, garlands and thoranam to get for Deepavali, Thaipusam and Pongal in Singapore – and when to order before the Little India rush.",
+    date: "2026-11-28",
+    readMins: 5,
+    image: "/images/products/t-thoranam.svg",
+    keywords: ["Deepavali flowers Singapore", "Thaipusam garland", "kavadi flowers", "marigold thoranam", "Pongal flowers Singapore", "Little India flowers"],
+    sections: [
+      {
+        h: "Festival season in Little India",
+        p: [
+          "In the weeks before Deepavali, Serangoon Road glows with light-up arches and the air smells of jasmine and marigold. Thaipusam brings devotees carrying kavadi and paal kudam, and Pongal fills homes with sugarcane and fresh flowers. Flowers sit at the heart of every one of these celebrations.",
+        ],
+      },
+      {
+        h: "Deepavali: welcome Lakshmi home",
+        p: ["On Deepavali morning, families decorate the doorway and prayer altar. The classic flower list:"],
+        list: [
+          "A marigold and mango-leaf thoranam across the main door",
+          "Pink lotus for Lakshmi pooja",
+          "Jasmine and kanakambaram strings for the hair",
+          "Rose and marigold petals for the kolam and the pooja plate",
+        ],
+      },
+      {
+        h: "Thaipusam: garlands for kavadi and paal kudam",
+        p: [
+          "Kavadi bearers decorate their kavadi with saffron marigold, roses and jasmine, and paal kudam pots are crowned with a small garland. Order garlands to be ready the night before or very early on Thaipusam morning – they need to look fresh for the long walk.",
+        ],
+      },
+      {
+        h: "Order early – the festival rush is real",
+        p: [
+          "Flower demand in Little India peaks in the three days before Deepavali and Thaipusam. Place festival orders at least a week ahead, choose an early-morning delivery slot, and ask for breathable packing so the flowers survive Singapore’s heat. Our pooja and temple collection has thoranam, kavadi garlands, lotus and daily flower packs ready to order.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "how-to-choose-wedding-garland-kalyana-malai",
-    title: "How to Choose the Perfect Wedding Garland (Kalyana Malai)",
-    description: "A practical guide to choosing wedding garlands – flowers, size, colour and timing – for South Indian weddings, receptions and engagements.",
+    title: "How to Choose the Perfect Wedding Garland (Kalyana Malai) in Singapore",
+    description: "A practical guide to choosing wedding garlands in Singapore – flowers, size, colour and timing for temple, void deck and hotel weddings.",
     date: "2026-11-10",
     readMins: 6,
     image: "/images/products/g-wedding-rose.svg",
-    keywords: ["wedding garland", "kalyana malai", "varmala", "how to choose wedding garland", "marriage garland design"],
+    keywords: ["wedding garland Singapore", "kalyana malai Singapore", "varmala", "Indian wedding Singapore", "void deck wedding", "marriage garland design"],
     sections: [
       {
         h: "Why the wedding garland matters",
@@ -52,19 +91,26 @@ export const posts: Post[] = [
       {
         h: "Order early – but deliver on the day",
         p: [
-          "Book your garlands at least three days in advance so the florist can source the best flowers, but always insist they are strung on the wedding morning. At Sri Manikandan Petals World every kalyana malai is hand-tied before dawn and delivered to the mandapam in breathable packing.",
+          "Book your garlands at least three days in advance so the florist can source the best flowers, but always insist they are strung on the wedding morning. At Sri Manikandan Petals World every kalyana malai is hand-tied before dawn in Little India and delivered in breathable packing.",
+        ],
+      },
+      {
+        h: "Plan for the venue and Singapore’s weather",
+        p: [
+          "Singapore weddings happen everywhere – temple marriage halls, HDB void decks, community clubs and hotel ballrooms. Open-air void deck ceremonies are warm and humid, so ask for tightly strung roses and tuberose, which hold up better than loose jasmine. For air-conditioned hotel receptions, delicate pink roses and orchids look beautiful all evening.",
+          "Tell your florist the exact muhurtham time and venue address so the garlands arrive 60–90 minutes before the ceremony, not hours early.",
         ],
       },
     ],
   },
   {
     slug: "keep-jasmine-malli-poo-fresh-longer",
-    title: "7 Ways to Keep Jasmine (Malli Poo) Fresh and Fragrant for Longer",
+    title: "7 Ways to Keep Jasmine (Malli Poo) Fresh in Singapore’s Heat",
     description: "Simple, traditional tips to keep jasmine strings, gajra and jasmine garlands fresh, white and fragrant for longer.",
     date: "2026-10-22",
     readMins: 4,
     image: "/images/products/h-jasmine-string.svg",
-    keywords: ["how to keep jasmine fresh", "malli poo", "jasmine gajra", "jasmine garland care", "mullai poo"],
+    keywords: ["how to keep jasmine fresh", "malli poo Singapore", "jasmine gajra Singapore", "jasmine garland care", "mullai poo"],
     sections: [
       {
         h: "Jasmine is delicate – treat it gently",
@@ -75,7 +121,7 @@ export const posts: Post[] = [
         p: [],
         list: [
           "Wrap the string loosely in a damp cotton cloth or a fresh banana leaf",
-          "Keep it in the coolest corner of the room, away from sunlight and fans",
+          "Keep it in an air-conditioned room – Singapore’s afternoon heat is jasmine’s biggest enemy",
           "Never seal jasmine in an airtight plastic box – it traps heat",
           "If refrigerating, place the wrapped string in a covered bowl, not directly on a shelf",
           "Sprinkle a few drops of cool water – don’t soak the buds",
@@ -96,7 +142,7 @@ export const posts: Post[] = [
     date: "2026-09-30",
     readMins: 5,
     image: "/images/products/p-pooja-basket.svg",
-    keywords: ["pooja flowers", "flowers for pooja at home", "lotus for lakshmi pooja", "tulsi mala", "temple flowers online"],
+    keywords: ["pooja flowers Singapore", "flowers for pooja at home", "lotus for lakshmi pooja", "tulsi mala", "temple flowers Singapore"],
     sections: [
       {
         h: "Offering flowers with devotion",

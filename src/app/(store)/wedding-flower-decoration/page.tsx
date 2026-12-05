@@ -11,17 +11,17 @@ import { absoluteUrl, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: `Wedding Flower Decoration & Kalyana Malai in ${site.address.city}`,
   description: `Custom wedding garlands, bridal jada, mandap, stage and car flower decoration in ${site.address.city}. Get a free quote from ${site.name} within 24 hours.`,
-  keywords: ["wedding flower decoration", "mandap decoration", "wedding garland", "kalyana malai", "bridal jada", "car flower decoration", "stage decoration flowers", `wedding decorators ${site.address.city}`],
+  keywords: ["wedding flower decoration Singapore", "Indian wedding decoration Singapore", "void deck wedding decoration", "mandap decoration Singapore", "wedding garland Singapore", "kalyana malai", "bridal jada Singapore", "ROM flowers Singapore", "wedding car flower decoration"],
   alternates: { canonical: "/wedding-flower-decoration" },
 };
 
 const services = [
   ["💐", "Kalyana malai & varmala", "Thick rose, jasmine, tuberose or orchid garlands sized to the couple, with zari or pearl tassels."],
   ["👰", "Bridal jada & veni", "Full-length jasmine jada, rose veni and hair accessories, fitted to the bride’s braid on the day."],
-  ["🛕", "Mandap & stage decor", "Fresh flower mandap pillars, backdrops, thoranam and entrance arches in your colour theme."],
+  ["🛕", "Mandap & stage decor", "Fresh flower mandaps, backdrops, thoranam and entrance arches for temple halls, void decks, community clubs and hotel ballrooms."],
   ["🚗", "Wedding car decoration", "Elegant fresh rose and orchid car decoration for the groom’s arrival and bride’s send-off."],
   ["🪔", "Pooja & homam flowers", "Complete flower requirements for ganapathi homam, vratham, nichayathartham and seemantham."],
-  ["🏠", "Home & griha pravesam", "Doorway thoranam, rangoli petals and marigold strings for housewarming and festivals."],
+  ["💐", "ROM solemnisation", "Bridal posy, buttonholes, garlands and table flowers for your ROM ceremony – at the Registry or your own venue."],
 ];
 
 const faqs = [
@@ -45,7 +45,7 @@ export default function WeddingPage() {
             <p className="mt-3 font-tamil text-xl text-gold-light" lang="ta">மங்கள மலர் அலங்காரம்</p>
             <p className="mt-6 max-w-xl text-lg text-ivory/80">
               From the kalyana malai you exchange at the muhurtham to the jasmine jada, mandap and car decoration – {site.shortName} crafts every
-              wedding flower fresh, on the day, in {site.address.city}.
+              wedding flower fresh in {site.neighbourhood}, on the day, for temple, void deck, hotel and ROM weddings across Singapore.
             </p>
             <a href="#enquiry" className="btn btn-gold mt-8">Get a free quote</a>
           </div>

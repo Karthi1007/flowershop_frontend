@@ -29,7 +29,7 @@ export default function EnquiriesAdmin() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-display text-2xl font-bold text-maroon">{e.name}</p>
-                  <p className="text-sm text-ink/60">{e.eventType}{e.eventDate ? ` · ${new Date(e.eventDate).toLocaleDateString("en-IN", { dateStyle: "medium" })}` : ""}</p>
+                  <p className="text-sm text-ink/60">{e.eventType}{e.eventDate ? ` · ${new Date(e.eventDate).toLocaleDateString("en-SG", { dateStyle: "medium" })}` : ""}</p>
                 </div>
                 <StatusPill status={e.status} />
               </div>
@@ -37,7 +37,7 @@ export default function EnquiriesAdmin() {
               <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
                 <a href={`tel:${e.phone}`} className="font-medium text-kumkum">📞 {e.phone}</a>
                 {e.email && <a href={`mailto:${e.email}`} className="text-ink/60">{e.email}</a>}
-                <span className="ml-auto text-xs text-ink/40">{new Date(e.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</span>
+                <span className="ml-auto text-xs text-ink/40">{new Date(e.createdAt).toLocaleString("en-SG", { dateStyle: "medium", timeStyle: "short" })}</span>
               </div>
               <div className="mt-4 flex gap-2 border-t border-maroon/5 pt-3">
                 <select className="input py-1.5 text-sm" value={e.status} onChange={(ev) => setStatus(e, ev.target.value)}>

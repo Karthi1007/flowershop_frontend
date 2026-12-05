@@ -41,7 +41,7 @@ export default function Header({ categories }: { categories: NavCat[] }) {
       <div className="bg-maroon-deep text-ivory/90 text-xs md:text-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
           <p className="truncate">
-            <span className="text-marigold">✿</span> Strung fresh every morning · Free delivery above ₹{site.freeDeliveryAbove} in {site.address.city}
+            <span className="text-marigold">✿</span> Hand-strung in {site.neighbourhood} every morning · Free islandwide delivery above S${site.freeDeliveryAbove}
           </p>
           <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hidden shrink-0 hover:text-marigold sm:block">📞 {site.phone}</a>
         </div>

@@ -46,8 +46,8 @@ async function Collection({ params }: Props) {
   if (!category) notFound();
 
   const faqs = [
-    { q: `How early should I order ${category.name.toLowerCase()}?`, a: `Most ${category.name.toLowerCase()} can be delivered the same day if ordered before 2 PM. For weddings, bulk or customised orders please book 2–3 days ahead so we can source the best flowers.` },
-    { q: `Do you deliver ${category.name.toLowerCase()} across ${site.address.city}?`, a: `Yes – we deliver to ${site.serviceAreas.join(", ")} and nearby localities. Delivery is free on orders above ₹${site.freeDeliveryAbove}.` },
+    { q: `How early should I order ${category.name.toLowerCase()}?`, a: `Most ${category.name.toLowerCase()} can be delivered the same day if ordered before ${site.sameDayCutoff}. For weddings, bulk or customised orders please book 2–3 days ahead so we can source the best flowers.` },
+    { q: `Do you deliver ${category.name.toLowerCase()} islandwide in Singapore?`, a: `Yes – we deliver to ${site.serviceAreas.join(", ")} and nearby localities. Delivery is free on orders above S$${site.freeDeliveryAbove}.` },
     { q: "Can I request a custom design?", a: "Of course. Message us on WhatsApp with a photo or describe the colours, flowers and size you have in mind and our florists will make it for you." },
   ];
 
@@ -80,14 +80,14 @@ async function Collection({ params }: Props) {
         <div className="prose-petal">
           <h2>Why order {category.name.toLowerCase()} from {site.shortName}?</h2>
           <p>
-            Every piece in our {category.name.toLowerCase()} collection is made to order on the morning of delivery. We use hand-picked flowers,
+            Every piece in our {category.name.toLowerCase()} collection is made to order in our {site.neighbourhood} workshop on the morning of delivery. We use hand-picked flowers,
             traditional stringing techniques and breathable packaging, so what reaches you looks and smells just as it did on our florist’s table.
           </p>
           <ul>
             <li>Made fresh the same day – never pre-made or refrigerated stock</li>
-            <li>Same-day delivery in {site.address.city} for orders before 2 PM</li>
+            <li>Same-day islandwide delivery in Singapore for orders before {site.sameDayCutoff}</li>
             <li>Custom sizes, colours and flowers on request</li>
-            <li>Cash on delivery and UPI accepted</li>
+            <li>Cash on delivery and PayNow accepted</li>
           </ul>
           {category.keywords?.length ? <p className="text-sm text-ink/50">Popular searches: {category.keywords.join(" · ")}</p> : null}
         </div>

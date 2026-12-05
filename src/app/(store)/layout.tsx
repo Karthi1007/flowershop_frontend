@@ -31,7 +31,9 @@ export default async function StoreLayout({ children }: { children: React.ReactN
             image: absoluteUrl("/opengraph-image"),
             telephone: site.phone,
             email: site.email,
-            priceRange: "₹₹",
+            priceRange: "$$",
+            currenciesAccepted: "SGD",
+            paymentAccepted: "Cash, PayNow",
             address: {
               "@type": "PostalAddress",
               streetAddress: site.address.street,

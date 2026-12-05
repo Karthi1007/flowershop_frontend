@@ -4,7 +4,7 @@ import EnquiryForm from "../wedding-flower-decoration/EnquiryForm";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Contact Us – Florist in ${site.address.city}`,
+  title: "Contact Us – Florist in Little India, Singapore",
   description: `Contact ${site.name} for flower garlands, bouquets, wedding decoration and bulk orders. Call ${site.phone} or WhatsApp us.`,
   alternates: { canonical: "/contact" },
 };
@@ -31,7 +31,7 @@ export default function ContactPage() {
             ))}
             <div className="rounded-3xl bg-maroon p-6 text-ivory">
               <p className="text-sm text-ivory/70">Visit our shop</p>
-              <address className="mt-1 not-italic font-display text-xl">{site.address.street}, {site.address.city}, {site.address.region} – {site.address.postalCode}</address>
+              <address className="mt-1 not-italic font-display text-xl">{site.address.street}, Singapore {site.address.postalCode}</address>
               <p className="mt-2 text-sm text-ivory/70">Open daily 5:00 AM – 10:00 PM</p>
             </div>
           </div>

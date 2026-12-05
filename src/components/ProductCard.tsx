@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
-import { categoryOf, discount, inr } from "@/lib/format";
+import { categoryOf, discount, money } from "@/lib/format";
 import ProductImage from "./ProductImage";
 import AddToCart from "./AddToCart";
 
@@ -28,8 +28,8 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           <Link href={`/products/${product.slug}`} className="hover:text-kumkum">{product.name}</Link>
         </h3>
         <div className="mt-2 flex items-center gap-2">
-          <span className="text-lg font-bold text-maroon">{inr(product.price)}</span>
-          {off > 0 && <span className="text-sm text-ink/40 line-through">{inr(product.mrp!)}</span>}
+          <span className="text-lg font-bold text-maroon">{money(product.price)}</span>
+          {off > 0 && <span className="text-sm text-ink/40 line-through">{money(product.mrp!)}</span>}
           {product.rating ? (
             <span className="ml-auto text-xs text-ink/60"><span className="text-marigold">★</span> {product.rating.toFixed(1)}</span>
           ) : null}

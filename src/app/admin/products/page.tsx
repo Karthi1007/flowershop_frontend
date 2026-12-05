@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { api, refreshStorefront } from "@/lib/client-api";
-import { categoryOf, inr } from "@/lib/format";
+import { categoryOf, money } from "@/lib/format";
 import type { Paged, Product } from "@/lib/types";
 import { Card, Empty, PageTitle } from "@/components/admin/ui";
 
@@ -61,7 +61,7 @@ export default function ProductsAdmin() {
                         </div>
                       </div>
                     </td>
-                    <td className="tabular-nums">{inr(p.price)}</td>
+                    <td className="tabular-nums">{money(p.price)}</td>
                     <td className={`tabular-nums ${p.stock <= 5 ? "font-bold text-kumkum" : ""}`}>{p.stock}</td>
                     {(["isActive", "isFeatured", "isBestSeller"] as const).map((f) => (
                       <td key={f} className="text-center">

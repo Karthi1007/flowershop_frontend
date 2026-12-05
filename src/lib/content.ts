@@ -2,27 +2,34 @@ import type { FaqItem } from "@/components/Faq";
 import { site } from "./site";
 
 export const flowerNames = [
-  ["Malli", "மல்லிகை"], ["Rose", "ரோஜா"], ["Sevanthi", "சாமந்தி"], ["Thamarai", "தாமரை"],
+  ["Malli", "மல்லிகை"], ["Rose", "ரோஜா"], ["Orchid", "ஆர்க்கிட்"], ["Sevanthi", "சாமந்தி"], ["Thamarai", "தாமரை"],
   ["Kanakambaram", "கனகாம்பரம்"], ["Tulsi", "துளசி"], ["Arali", "அரளி"], ["Sampangi", "சம்பங்கி"], ["Mullai", "முல்லை"],
 ];
 
+// Singapore's calendar of flower moments
 export const occasions = [
   { name: "Wedding", emoji: "💍", href: "/collections/wedding-garlands" },
-  { name: "Pooja", emoji: "🪔", href: "/collections/pooja-flowers" },
+  { name: "ROM", emoji: "💐", href: "/shop?occasion=ROM" },
+  { name: "Graduation", emoji: "🎓", href: "/shop?occasion=Graduation" },
+  { name: "Deepavali", emoji: "🪔", href: "/shop?occasion=Deepavali" },
+  { name: "Thaipusam", emoji: "🦚", href: "/shop?occasion=Thaipusam" },
+  { name: "Pooja", emoji: "🛕", href: "/collections/pooja-flowers" },
   { name: "Birthday", emoji: "🎂", href: "/shop?occasion=Birthday" },
   { name: "Anniversary", emoji: "❤️", href: "/shop?occasion=Anniversary" },
-  { name: "Housewarming", emoji: "🏡", href: "/shop?occasion=Housewarming" },
-  { name: "Festival", emoji: "✨", href: "/shop?occasion=Festival" },
 ];
 
 export const homeFaqs: FaqItem[] = [
   {
-    q: `Do you offer same-day flower delivery in ${site.address.city}?`,
-    a: `Yes. Orders placed before 2 PM are hand-tied and delivered the same day across ${site.serviceAreas.slice(0, 5).join(", ")} and nearby areas. Wedding garlands and bridal jada are best booked 2–3 days in advance.`,
+    q: "Do you offer same-day flower delivery in Singapore?",
+    a: `Yes. Orders placed before ${site.sameDayCutoff} are hand-tied in our ${site.neighbourhood} workshop and delivered the same day, islandwide – from Woodlands to Marina Bay and Jurong to Pasir Ris. Wedding garlands and bridal jada are best booked 2–3 days ahead.`,
   },
   {
     q: "How fresh are your flower garlands?",
-    a: "Every garland, malai and gajra is strung on the morning of delivery using flowers bought fresh at dawn. We never use refrigerated, day-old stock for garlands.",
+    a: "Every garland, malai and gajra is strung on the morning of delivery. We never send pre-made or day-old garlands, and we pack them to cope with Singapore’s heat and humidity.",
+  },
+  {
+    q: "Can you deliver to temples, void deck weddings and hotels?",
+    a: "Yes. We regularly deliver wedding garlands and pooja flowers to Hindu temples, HDB void deck weddings, community clubs, hotel ballrooms and ROM venues across Singapore. Just add the venue and timing in your delivery notes.",
   },
   {
     q: "Can I customise a wedding garland (kalyana malai)?",
@@ -30,10 +37,10 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: "What payment options are available?",
-    a: "You can pay by Cash on Delivery or UPI (GPay, PhonePe, Paytm) on delivery. Prices on the website include all taxes.",
+    a: "You can pay by PayNow or cash on delivery. All prices are in Singapore dollars (SGD) and include GST.",
   },
   {
-    q: "How do I keep jasmine (malli poo) fresh for longer?",
-    a: "Wrap the jasmine string in a damp cotton cloth or banana leaf and keep it in a cool place. Avoid sealing it in plastic, which traps heat and turns the buds brown.",
+    q: "How do I keep jasmine (malli poo) fresh in Singapore’s heat?",
+    a: "Wrap the jasmine string loosely in a damp cotton cloth or banana leaf and keep it in an air-conditioned room or a covered bowl in the fridge. Avoid sealed plastic boxes – they trap heat and turn the buds brown.",
   },
 ];

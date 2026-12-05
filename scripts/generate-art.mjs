@@ -303,6 +303,49 @@ art["h-kanakambaram"] = hairString(17, ["kan", "j"], ["#FFF8EC", "#FBDCC0"]);
   art["h-bridal-jada"] = svg(s);
 }
 
+// ---- Singapore specials ----
+// Vanda Miss Joaquim – Singapore’s national flower
+art["b-vanda"] = bouquet({
+  id: 19, bgc: ["#FBF4FA", "#EBD3E8"], wrap: "#F4EAF2", wrap2: "#fff", ribbon: "#8E3B8E",
+  blooms: ring(300, 220, 140, 18, 30, 38).map(([x, y, r]) => ["orchid", x, y, r, rnd() > 0.5 ? "#D58BC5" : "#C473B4", "#7A2E6E"]),
+});
+// ROM solemnisation posy – white & blush roses
+art["b-rom"] = bouquet({
+  id: 20, bgc: ["#FFFDF8", "#EFE7DA"], wrap: "#E9E2D3", wrap2: "#fff", ribbon: "#9DB39A",
+  blooms: [
+    ...ring(300, 230, 125, 18, 28, 36).map(([x, y, r]) => ["rose", x, y, r, rnd() > 0.45 ? "#FFF8F0" : C.blush, rnd() > 0.45 ? "#E3D5C3" : C.pink]),
+    ...ring(300, 230, 140, 10, 12, 15).map(([x, y, r]) => ["jasmine", x, y, r]),
+  ],
+});
+// Thaipusam kavadi garland – saffron marigold, rose & jasmine
+art["g-thaipusam"] = garland({
+  id: 21, bgc: ["#FFF4E2", "#F8CFA0"], tasselColor: C.gold,
+  strands: [
+    { pattern: ["saffron", C.rose, "marigold", "jasmine"], r: 23, depth: 320 },
+    { pattern: ["bud", "marigold", "bud", "saffron"], r: 18, depth: 290, top: 82, x1: 125, x2: 475 },
+  ],
+});
+// Deepavali doorway thoranam – marigold strands & mango leaves on a door frame
+{
+  let s = bg(22, "#FFF6E0", "#F9D9A6");
+  s += `<rect x="70" y="60" width="460" height="500" rx="8" fill="#8C4A2F"/><rect x="100" y="90" width="400" height="470" fill="#5C2E1C"/>`;
+  s += `<rect x="130" y="120" width="160" height="440" rx="4" fill="#7A3F27"/><rect x="310" y="120" width="160" height="440" rx="4" fill="#7A3F27"/>`;
+  s += `<circle cx="280" cy="350" r="8" fill="${C.gold}"/><circle cx="320" cy="350" r="8" fill="${C.gold}"/>`;
+  s += `<path d="M70 80 H530" stroke="${C.leaf}" stroke-width="4"/>`;
+  for (let i = 0; i < 15; i++) {
+    const x = 85 + i * 30.7;
+    if (i % 2) s += g.leaf(x, 82, 70, 90, i % 4 === 1 ? C.leaf : C.leafLight);
+    else {
+      const len = i === 7 ? 9 : i % 4 === 0 ? 6 : 5;
+      for (let k = 0; k < len; k++) s += g.marigold(x, 100 + k * 26, 13, k % 2 ? C.yellow : C.marigold, k % 2 ? C.marigold : C.saffron);
+    }
+  }
+  // kolam at the threshold
+  s += `<ellipse cx="300" cy="560" rx="200" ry="22" fill="#fff" opacity=".9"/>`;
+  for (let i = 0; i < 9; i++) s += `<circle cx="${140 + i * 40}" cy="560" r="5" fill="${i % 2 ? C.kumkum : C.marigold}"/>`;
+  art["t-thoranam"] = svg(s);
+}
+
 for (const [name, content] of Object.entries(art)) writeFileSync(pub("images", "products", `${name}.svg`), content);
 
 // ---------- LOGO ----------

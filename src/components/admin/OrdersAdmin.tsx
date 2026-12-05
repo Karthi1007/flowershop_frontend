@@ -2,12 +2,12 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/client-api";
-import { STATUS_LABEL, inr } from "@/lib/format";
+import { STATUS_LABEL, money } from "@/lib/format";
 import type { Order, Paged } from "@/lib/types";
 import { Card, Empty, PageTitle, StatusPill } from "./ui";
 
 const STATUSES = ["pending", "confirmed", "preparing", "out-for-delivery", "delivered", "cancelled"];
-const fmt = (d?: string) => (d ? new Date(d).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—");
+const fmt = (d?: string) => (d ? new Date(d).toLocaleString("en-SG", { dateStyle: "medium", timeStyle: "short" }) : "—");
 
 export default function OrdersAdmin() {
   const sp = useSearchParams();
@@ -60,9 +60,9 @@ export default function OrdersAdmin() {
                   <tr key={o._id} onClick={() => setSel(o)} className="cursor-pointer border-t border-maroon/5 hover:bg-cream/40">
                     <td className="py-3"><p className="font-semibold text-maroon-deep">{o.orderNumber}</p><p className="text-xs text-ink/50">{fmt(o.createdAt)}</p></td>
                     <td><p>{o.customer.name}</p><p className="text-xs text-ink/50">{o.customer.phone}</p></td>
-                    <td className="text-xs">{o.deliveryDate ? new Date(o.deliveryDate).toLocaleDateString("en-IN", { dateStyle: "medium" }) : "ASAP"}<br /><span className="text-ink/50">{o.deliverySlot}</span></td>
+                    <td className="text-xs">{o.deliveryDate ? new Date(o.deliveryDate).toLocaleDateString("en-SG", { dateStyle: "medium" }) : "ASAP"}<br /><span className="text-ink/50">{o.deliverySlot}</span></td>
                     <td><StatusPill status={o.status} /></td>
-                    <td className="text-right font-semibold tabular-nums">{inr(o.total)}</td>
+                    <td className="text-right font-semibold tabular-nums">{money(o.total)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -95,19 +95,19 @@ export default function OrdersAdmin() {
             </label>
             <div className="mt-6 space-y-1 rounded-2xl bg-cream/50 p-4 text-sm">
               <p className="font-semibold text-maroon-deep">{sel.customer.name}</p>
-              <p><a href={`tel:${sel.customer.phone}`} className="text-kumkum">📞 {sel.customer.phone}</a> · <a className="text-leaf" target="_blank" rel="noreferrer" href={`https://wa.me/91${sel.customer.phone}`}>WhatsApp</a></p>
+              <p><a href={`tel:${sel.customer.phone}`} className="text-kumkum">📞 {sel.customer.phone}</a> · <a className="text-leaf" target="_blank" rel="noreferrer" href={`https://wa.me/65${sel.customer.phone}`}>WhatsApp</a></p>
               {sel.customer.email && <p>{sel.customer.email}</p>}
-              <p className="pt-2">{sel.shippingAddress.line1}{sel.shippingAddress.line2 ? `, ${sel.shippingAddress.line2}` : ""}, {sel.shippingAddress.city} – {sel.shippingAddress.pincode}</p>
-              <p className="pt-2"><b>Delivery:</b> {sel.deliveryDate ? new Date(sel.deliveryDate).toLocaleDateString("en-IN", { dateStyle: "medium" }) : "ASAP"} · {sel.deliverySlot}</p>
+              <p className="pt-2">{sel.shippingAddress.line1}{sel.shippingAddress.unit ? ` ${sel.shippingAddress.unit}` : ""}{sel.shippingAddress.building ? `, ${sel.shippingAddress.building}` : ""}, Singapore {sel.shippingAddress.postalCode}</p>
+              <p className="pt-2"><b>Delivery:</b> {sel.deliveryDate ? new Date(sel.deliveryDate).toLocaleDateString("en-SG", { dateStyle: "medium" }) : "ASAP"} · {sel.deliverySlot}</p>
               {sel.giftMessage && <p className="pt-2"><b>Gift card:</b> “{sel.giftMessage}”</p>}
               {sel.notes && <p className="pt-2"><b>Notes:</b> {sel.notes}</p>}
             </div>
             <ul className="mt-6 divide-y divide-maroon/5 text-sm">
               {sel.items.map((i) => (
-                <li key={i.name} className="flex justify-between py-2"><span>{i.name} × {i.quantity}</span><span className="tabular-nums">{inr(i.price * i.quantity)}</span></li>
+                <li key={i.name} className="flex justify-between py-2"><span>{i.name} × {i.quantity}</span><span className="tabular-nums">{money(i.price * i.quantity)}</span></li>
               ))}
-              <li className="flex justify-between py-2 text-ink/60"><span>Delivery</span><span>{inr(sel.deliveryFee)}</span></li>
-              <li className="flex justify-between py-2 text-lg font-bold text-maroon"><span>Total</span><span>{inr(sel.total)}</span></li>
+              <li className="flex justify-between py-2 text-ink/60"><span>Delivery</span><span>{money(sel.deliveryFee)}</span></li>
+              <li className="flex justify-between py-2 text-lg font-bold text-maroon"><span>Total</span><span>{money(sel.total)}</span></li>
             </ul>
           </aside>
         </div>

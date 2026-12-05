@@ -32,7 +32,7 @@ export default async function PostPage({ params }: Props) {
     <article className="kolam">
       <div className="mx-auto max-w-3xl px-4 py-12">
         <Breadcrumbs items={[{ name: "Flower Journal", href: "/blog" }, { name: post.title, href: `/blog/${post.slug}` }]} />
-        <p className="mt-8 text-sm uppercase tracking-widest text-saffron">{new Date(post.date).toLocaleDateString("en-IN", { dateStyle: "long" })} · {post.readMins} min read</p>
+        <p className="mt-8 text-sm uppercase tracking-widest text-saffron">{new Date(post.date).toLocaleDateString("en-SG", { dateStyle: "long" })} · {post.readMins} min read</p>
         <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-maroon md:text-6xl">{post.title}</h1>
         <p className="mt-4 text-lg text-ink/70">{post.description}</p>
         <div className="arch relative mt-10 aspect-[4/3] overflow-hidden bg-cream"><Image src={post.image} alt={post.title} fill unoptimized priority className="object-cover" /></div>

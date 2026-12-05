@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCart } from "./CartProvider";
 import ProductImage from "./ProductImage";
-import { inr } from "@/lib/format";
+import { money } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export default function CartDrawer() {
@@ -26,7 +26,7 @@ export default function CartDrawer() {
         {items.length > 0 && (
           <div className="px-6 pt-4">
             <p className="text-sm text-ink/70">
-              {toFree > 0 ? <>Add <b className="text-kumkum">{inr(toFree)}</b> more for <b>free delivery</b> 🌼</> : <>Yay! You’ve unlocked <b className="text-leaf">free delivery</b> 🎉</>}
+              {toFree > 0 ? <>Add <b className="text-kumkum">{money(toFree)}</b> more for <b>free delivery</b> 🌼</> : <>Yay! You’ve unlocked <b className="text-leaf">free delivery</b> 🎉</>}
             </p>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-cream">
               <div className="h-full rounded-full bg-gradient-to-r from-marigold to-kumkum transition-all" style={{ width: `${pct}%` }} />
@@ -53,7 +53,7 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex flex-1 flex-col">
                     <Link href={`/products/${i.slug}`} onClick={() => setOpen(false)} className="font-medium leading-snug text-maroon-deep hover:text-kumkum">{i.name}</Link>
-                    <span className="text-sm font-semibold text-maroon">{inr(i.price)}</span>
+                    <span className="text-sm font-semibold text-maroon">{money(i.price)}</span>
                     <div className="mt-auto flex items-center justify-between">
                       <div className="flex items-center rounded-full border border-maroon/15">
                         <button className="size-8" onClick={() => setQty(i.productId, i.quantity - 1)} aria-label="Decrease">−</button>
@@ -73,10 +73,10 @@ export default function CartDrawer() {
           <div className="border-t border-maroon/10 bg-white px-6 py-5">
             <div className="flex justify-between text-lg">
               <span>Subtotal</span>
-              <b className="text-maroon">{inr(subtotal)}</b>
+              <b className="text-maroon">{money(subtotal)}</b>
             </div>
             <Link href="/checkout" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">Checkout securely →</Link>
-            <p className="mt-2 text-center text-xs text-ink/50">Cash on delivery & UPI available</p>
+            <p className="mt-2 text-center text-xs text-ink/50">Cash on delivery & PayNow available</p>
           </div>
         )}
       </aside>

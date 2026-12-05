@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client-api";
-import { inr } from "@/lib/format";
+import { money } from "@/lib/format";
 import type { Order } from "@/lib/types";
 import { Card, PageTitle, StatusPill } from "@/components/admin/ui";
 import RevenueChart from "@/components/admin/RevenueChart";
@@ -32,7 +32,7 @@ export default function Overview() {
   })();
 
   const kpis = [
-    ["Total revenue", inr(s.revenue), "excl. cancelled"],
+    ["Total revenue", money(s.revenue), "excl. cancelled"],
     ["Orders", s.orderCount, `${s.pendingOrders} need attention`],
     ["Active products", s.productCount, `${s.lowStock.length} low on stock`],
     ["New enquiries", s.newEnquiries, `${s.customers} registered customers`],
@@ -84,7 +84,7 @@ export default function Overview() {
                     <td className="py-3 font-medium"><Link href={`/admin/orders?open=${o._id}`} className="hover:text-kumkum">{o.orderNumber}</Link></td>
                     <td>{o.customer.name}</td>
                     <td><StatusPill status={o.status} /></td>
-                    <td className="text-right font-semibold tabular-nums">{inr(o.total)}</td>
+                    <td className="text-right font-semibold tabular-nums">{money(o.total)}</td>
                   </tr>
                 ))}
                 {!s.recentOrders.length && <tr><td colSpan={4} className="py-6 text-center text-ink/50">No orders yet.</td></tr>}

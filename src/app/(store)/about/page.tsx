@@ -6,8 +6,8 @@ import SectionHeading from "@/components/SectionHeading";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `About Us – Traditional Florists in ${site.address.city}`,
-  description: `The story of ${site.name}: a family of florists hand-stringing fresh flower garlands, wedding malai and bouquets in ${site.address.city}.`,
+  title: "About Us – Traditional Indian Florists in Little India, Singapore",
+  description: `The story of ${site.name}: a family of florists in Little India hand-stringing fresh flower garlands, wedding malai and bouquets for Singapore.`,
   alternates: { canonical: "/about" },
 };
 
@@ -22,7 +22,7 @@ export default function AboutPage() {
           <div className="prose-petal mt-8">
             <p>
               {site.name} began with a simple belief – that flowers offered to God, exchanged at weddings and gifted to loved ones should be as fresh as the
-              morning they were picked. What started as a small garland stall is today an online flower shop serving families across {site.address.city}.
+              morning they were picked. What started as a small garland stall in {site.neighbourhood} is today an online flower shop serving families across Singapore.
             </p>
             <p>
               Our malai artisans still string every garland by hand, the traditional way. We source jasmine, roses, marigold, lotus and tuberose fresh at
@@ -44,7 +44,7 @@ export default function AboutPage() {
           {[
             ["Freshness first", "Every order is made on the day of delivery. No refrigerated, pre-made stock."],
             ["Hand-crafted", "Garlands, gajra and jada strung by skilled artisans using traditional techniques."],
-            ["Honest pricing", "Clear prices including taxes, free delivery above ₹" + site.freeDeliveryAbove + " and no hidden charges."],
+            ["Honest pricing", "Clear prices in SGD including GST, free islandwide delivery above S$" + site.freeDeliveryAbove + " and no hidden charges."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-3xl bg-white p-8 ring-1 ring-maroon/10">
               <h2 className="font-display text-2xl font-bold text-maroon">{t}</h2>

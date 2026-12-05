@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { inr } from "@/lib/format";
+import { money } from "@/lib/format";
 
 type Point = { date: string; revenue: number; orders: number };
 
@@ -15,7 +15,7 @@ export default function RevenueChart({ data }: { data: Point[] }) {
   const bw = plotW / data.length;
   const barW = Math.max(6, bw - 6);
   const y = (v: number) => padT + plotH - (v / nice) * plotH;
-  const day = (s: string) => new Date(s + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  const day = (s: string) => new Date(s + "T00:00:00").toLocaleDateString("en-SG", { day: "numeric", month: "short" });
 
   return (
     <div>
@@ -27,7 +27,7 @@ export default function RevenueChart({ data }: { data: Point[] }) {
         <div className="max-h-64 overflow-auto text-sm">
           <table className="w-full">
             <thead className="text-left text-ink/50"><tr><th className="py-1">Date</th><th>Orders</th><th className="text-right">Revenue</th></tr></thead>
-            <tbody>{data.map((d) => <tr key={d.date} className="border-t border-maroon/5"><td className="py-1">{day(d.date)}</td><td>{d.orders}</td><td className="text-right">{inr(d.revenue)}</td></tr>)}</tbody>
+            <tbody>{data.map((d) => <tr key={d.date} className="border-t border-maroon/5"><td className="py-1">{day(d.date)}</td><td>{d.orders}</td><td className="text-right">{money(d.revenue)}</td></tr>)}</tbody>
           </table>
         </div>
       ) : (
@@ -66,7 +66,7 @@ export default function RevenueChart({ data }: { data: Point[] }) {
               style={{ left: `${((padL + hover * bw + bw / 2) / W) * 100}%`, top: 0 }}
             >
               <p className="font-semibold">{day(data[hover].date)}</p>
-              <p>{inr(data[hover].revenue)} · {data[hover].orders} order{data[hover].orders === 1 ? "" : "s"}</p>
+              <p>{money(data[hover].revenue)} · {data[hover].orders} order{data[hover].orders === 1 ? "" : "s"}</p>
             </div>
           )}
         </div>
@@ -79,4 +79,4 @@ function niceMax(v: number) {
   const p = Math.pow(10, Math.floor(Math.log10(v)));
   return [1, 2, 2.5, 5, 10].map((m) => m * p).find((n) => n >= v) || v;
 }
-const short = (n: number) => (n >= 100000 ? `₹${(n / 100000).toFixed(1)}L` : n >= 1000 ? `₹${(n / 1000).toFixed(n % 1000 ? 1 : 0)}k` : `₹${n}`);
+const short = (n: number) => (n >= 1000 ? `S$${(n / 1000).toFixed(n % 1000 ? 1 : 0)}k` : `S$${n}`);

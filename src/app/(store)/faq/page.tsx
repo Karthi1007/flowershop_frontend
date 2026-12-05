@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 const more = [
-  { q: "What areas do you deliver to?", a: `We deliver across ${site.address.city} including ${site.serviceAreas.join(", ")}. For other locations, please WhatsApp us.` },
+  { q: "What areas do you deliver to?", a: `We deliver islandwide across Singapore, including ${site.serviceAreas.join(", ")}. Sentosa and offshore locations – please WhatsApp us.` },
   { q: "Can I cancel or change my order?", a: "Orders can be changed or cancelled free of charge until our florists begin preparing them. Since flowers are perishable, prepared orders cannot be refunded – but we will always make it right if there is a quality issue." },
-  { q: "Do you take bulk orders for temples and events?", a: "Yes, we regularly supply temples, function halls and corporate events. Use the contact form or call us for bulk pricing." },
+  { q: "Do you take bulk orders for temples and events?", a: "Yes, we supply temples, community clubs, function halls and corporate events across Singapore, including Deepavali and Thaipusam bulk orders. Use the contact form or WhatsApp us for bulk pricing." },
   { q: "Will my bouquet look exactly like the picture?", a: "We match the design closely. Occasionally a flower may be substituted with one of equal or higher value depending on seasonal availability – we will always keep the look and colours." },
 ];
 

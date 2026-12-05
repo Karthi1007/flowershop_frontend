@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, session, type SessionUser } from "@/lib/client-api";
-import { STATUS_LABEL, inr } from "@/lib/format";
+import { STATUS_LABEL, money } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
 export default function Account() {
@@ -60,10 +60,10 @@ export default function Account() {
                 <li key={o._id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-5 ring-1 ring-maroon/10">
                   <div>
                     <p className="font-semibold text-maroon">{o.orderNumber}</p>
-                    <p className="text-sm text-ink/60">{new Date(o.createdAt).toLocaleDateString("en-IN", { dateStyle: "medium" })} · {o.items.length} item(s)</p>
+                    <p className="text-sm text-ink/60">{new Date(o.createdAt).toLocaleDateString("en-SG", { dateStyle: "medium" })} · {o.items.length} item(s)</p>
                   </div>
                   <span className="rounded-full bg-cream px-3 py-1 text-sm font-medium text-maroon">{STATUS_LABEL[o.status]}</span>
-                  <b>{inr(o.total)}</b>
+                  <b>{money(o.total)}</b>
                 </li>
               ))}
             </ul>

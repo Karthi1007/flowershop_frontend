@@ -144,8 +144,8 @@ export default function ProductForm() {
               </select>
             </label>
             <div className="grid grid-cols-2 gap-3">
-              <label><span className="text-sm font-medium">Price (₹) *</span><input required type="number" min="0" className="input mt-1" value={f.price} onChange={set("price")} /></label>
-              <label><span className="text-sm font-medium">MRP (₹)</span><input type="number" min="0" className="input mt-1" value={f.mrp} onChange={set("mrp")} /></label>
+              <label><span className="text-sm font-medium">Price (S$) *</span><input required type="number" min="0" step="0.01" className="input mt-1" value={f.price} onChange={set("price")} /></label>
+              <label><span className="text-sm font-medium">Was price (S$)</span><input type="number" min="0" step="0.01" className="input mt-1" value={f.mrp} onChange={set("mrp")} /></label>
             </div>
             <label className="block"><span className="text-sm font-medium">Stock (daily capacity)</span><input type="number" min="0" className="input mt-1" value={f.stock} onChange={set("stock")} /></label>
           </Card>

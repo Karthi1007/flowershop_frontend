@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_SG",
     siteName: site.name,
     url: site.url,
     title: `${site.name} – ${site.tagline}`,
@@ -43,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${outfit.variable} ${tamil.variable}`}>
+    <html lang="en-SG" className={`${cormorant.variable} ${outfit.variable} ${tamil.variable}`}>
       <body className="min-h-screen">
         <CartProvider>{children}</CartProvider>
       </body>

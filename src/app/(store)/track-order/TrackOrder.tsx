@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { api } from "@/lib/client-api";
-import { STATUS_LABEL, inr } from "@/lib/format";
+import { STATUS_LABEL, money, sgPhone } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
 const STEPS = ["pending", "confirmed", "preparing", "out-for-delivery", "delivered"];
@@ -19,7 +19,7 @@ export default function TrackOrder() {
     setError("");
     setOrder(null);
     try {
-      setOrder(await api<Order>(`/orders/track?orderNumber=${encodeURIComponent(no.trim())}&phone=${encodeURIComponent(phone.replace(/\D/g, "").slice(-10))}`));
+      setOrder(await api<Order>(`/orders/track?orderNumber=${encodeURIComponent(no.trim())}&phone=${encodeURIComponent(sgPhone(phone))}`));
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -32,14 +32,14 @@ export default function TrackOrder() {
     <>
       <form onSubmit={submit} className="mt-8 space-y-4 rounded-3xl bg-white p-6 ring-1 ring-maroon/10">
         <input required className="input" placeholder="Order number (e.g. SMP-…)" value={no} onChange={(e) => setNo(e.target.value)} />
-        <input required className="input" placeholder="Mobile number" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <input required className="input" placeholder="Mobile number (e.g. 9123 4567)" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
         <button disabled={busy} className="btn btn-primary w-full">{busy ? "Checking…" : "Track order"}</button>
         {error && <p role="alert" className="text-sm text-kumkum">{error}</p>}
       </form>
       {order && (
         <div className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-maroon/10">
           <p className="font-display text-2xl font-bold text-maroon">{order.orderNumber}</p>
-          <p className="text-sm text-ink/60">{inr(order.total)} · {order.deliverySlot}</p>
+          <p className="text-sm text-ink/60">{money(order.total)} · {order.deliverySlot}</p>
           {order.status === "cancelled" ? (
             <p className="mt-6 rounded-xl bg-kumkum/10 p-4 font-semibold text-kumkum">This order was cancelled.</p>
           ) : (

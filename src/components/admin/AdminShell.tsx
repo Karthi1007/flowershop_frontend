@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, session, type SessionUser } from "@/lib/client-api";
+import PasswordInput from "@/components/PasswordInput";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: "◈" },
@@ -105,7 +106,7 @@ function AdminLogin({ notAdmin }: { notAdmin: boolean }) {
           <Image src="/logo-mark.svg" alt="" width={64} height={64} unoptimized className="mx-auto" />
           <h1 className="text-center font-display text-3xl font-bold text-maroon">Admin sign in</h1>
           <input required type="email" className="input" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" />
-          <input required type="password" className="input" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+          <PasswordInput required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           {error && <p role="alert" className="text-sm text-kumkum">{error}</p>}
           <button disabled={busy} className="btn btn-primary w-full">{busy ? "Signing in…" : "Sign in"}</button>
           <Link href="/" className="block text-center text-sm text-ink/60 hover:text-kumkum">← Back to store</Link>

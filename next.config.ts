@@ -5,6 +5,8 @@ const API_ORIGIN = new URL(API).origin;
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Hide the Next.js dev toolbar (the "N" / Insights button) in development
+  devIndicators: false,
   partialPrefetching: true,
   turbopack: {
     rules: {

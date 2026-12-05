@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import PetalRain from "@/components/PetalRain";
-import { inr } from "@/lib/format";
+import { money } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
 export default function OrderSuccess() {
@@ -26,7 +26,7 @@ export default function OrderSuccess() {
             <p className="text-sm text-ink/60">Order number</p>
             <p className="font-display text-3xl font-bold tracking-wide text-kumkum">{order.orderNumber}</p>
             <p className="mt-4 text-ink/70">
-              We’ve received your order for <b>{inr(order.total)}</b>. Our florist will call <b>{order.customer.phone}</b> shortly to confirm.
+              We’ve received your order for <b>{money(order.total)}</b>. Our florist will WhatsApp <b>+65 {order.customer.phone}</b> shortly to confirm{order.paymentMethod === "paynow" ? " and send the PayNow QR" : ""}.
             </p>
             <ul className="mt-4 space-y-1 text-sm">
               {order.items.map((i) => <li key={i.name}>✿ {i.name} × {i.quantity}</li>)}

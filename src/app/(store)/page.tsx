@@ -25,11 +25,11 @@ export default async function HomePage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-6 lg:grid-cols-[1.1fr_1fr] lg:pt-10">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-marigold/40 bg-white/70 px-4 py-1.5 text-sm font-medium text-saffron backdrop-blur">
-              <span className="size-2 animate-pulse rounded-full bg-leaf" /> Strung fresh this morning in {site.address.city}
+              <span className="size-2 animate-pulse rounded-full bg-leaf" /> Strung fresh this morning in {site.neighbourhood}, Singapore
             </p>
             <h1 className="mt-6 font-display text-5xl font-bold leading-[0.95] text-maroon sm:text-6xl xl:text-7xl">
-              Fresh Flower <span className="italic text-kumkum">Garlands</span>
-              <br />& Bouquets, <span className="relative whitespace-nowrap">
+              Singapore’s fresh <span className="italic text-kumkum">garlands</span>
+              <br />& bouquets, <span className="relative whitespace-nowrap">
                 hand-tied
                 <svg viewBox="0 0 220 18" className="absolute -bottom-2 left-0 w-full" aria-hidden><path d="M2 12 Q55 2 110 10 T218 8" stroke="#F29F05" strokeWidth="5" fill="none" strokeLinecap="round" /></svg>
               </span>{" "}
@@ -48,8 +48,8 @@ export default async function HomePage() {
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-6">
               {[
                 ["5 AM", "Strung daily"],
-                ["3 hr", "Express delivery"],
-                ["10k+", "Garlands tied"],
+                ["Islandwide", "Same-day delivery"],
+                [`S$${site.freeDeliveryAbove}+`, "Free delivery"],
               ].map(([n, l]) => (
                 <div key={l}>
                   <dt className="font-display text-3xl font-bold text-maroon">{n}</dt>
@@ -69,18 +69,18 @@ export default async function HomePage() {
               <svg viewBox="0 0 120 120" className="size-full animate-[spin_18s_linear_infinite]" aria-hidden>
                 <defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
                 <circle cx="60" cy="60" r="58" fill="#7A1631" />
-                <text fill="#E9CF7A" fontSize="10.5" fontWeight="600" letterSpacing="3.2"><textPath href="#circ">HAND TIED • FRESH EVERY MORNING •</textPath></text>
+                <text fill="#E9CF7A" fontSize="9.5" fontWeight="600" letterSpacing="2.4"><textPath href="#circ">LITTLE INDIA • SINGAPORE • FRESH •</textPath></text>
               </svg>
-              <span className="absolute inset-0 grid place-items-center text-3xl">🌼</span>
+              <span className="absolute inset-0 grid place-items-center text-3xl">🌺</span>
             </div>
             <div className="animate-float absolute -right-2 bottom-16 rounded-2xl bg-white/95 p-4 shadow-xl backdrop-blur md:-right-8">
               <p className="text-xs uppercase tracking-widest text-saffron">Today’s pick</p>
               <p className="font-display text-lg font-bold text-maroon">Madurai Malli</p>
-              <p className="text-sm text-ink/60">Picked at 4:30 AM ✿</p>
+              <p className="text-sm text-ink/60">Arrived fresh at 4:30 AM ✿</p>
             </div>
             <div className="absolute -bottom-5 left-8 flex items-center gap-3 rounded-full bg-maroon px-5 py-3 text-ivory shadow-xl">
-              <span className="text-marigold">★★★★★</span>
-              <span className="text-sm">Loved by families across {site.address.city}</span>
+              <span className="text-marigold">✿</span>
+              <span className="text-sm">Same-day delivery, islandwide</span>
             </div>
           </div>
         </div>
@@ -140,10 +140,10 @@ export default async function HomePage() {
         <ol className="relative mt-16 grid gap-10 md:grid-cols-4">
           <div className="absolute left-0 right-0 top-9 hidden h-0.5 bg-[repeating-linear-gradient(90deg,#F29F05_0_10px,transparent_10px_20px)] md:block" aria-hidden />
           {[
-            ["🌅", "4:30 AM", "Dawn harvest", "Jasmine, roses and marigold are hand-picked from trusted growers and the flower market at sunrise."],
+            ["🌅", "4:30 AM", "Dawn arrivals", "Jasmine, roses and marigold arrive fresh at dawn and are hand-sorted in our Little India workshop."],
             ["🧵", "6:00 AM", "Hand-strung", "Our malai artisans string every garland by hand – the traditional way, tight and full."],
             ["🔍", "9:00 AM", "Quality check", "Each piece is checked for freshness, fragrance and finish before it is packed."],
-            ["🛵", "Same day", "At your door", "Delivered in breathable packing so your flowers arrive dewy-fresh and fragrant."],
+            ["🛵", "Same day", "Islandwide", "From Woodlands to Marina Bay – packed to beat the heat, so flowers arrive dewy and fragrant."],
           ].map(([icon, time, title, text]) => (
             <li key={title} className="relative text-center">
               <div className="relative mx-auto grid size-18 place-items-center rounded-full border-4 border-ivory bg-white text-3xl shadow-lg ring-2 ring-marigold">{icon}</div>
@@ -169,11 +169,11 @@ export default async function HomePage() {
           </div>
           <div className="order-1 lg:order-2">
             <SectionHeading light center={false} eyebrow="Weddings & celebrations" title={<>Kalyana malai, bridal jada &amp; <span className="italic text-marigold">mandap decor</span></>} tamil="திருமண மாலை – உங்கள் வாழ்வின் மணம்">
-              Custom wedding garlands designed around your muhurtham, colours and traditions – plus stage, car and home decoration
-              with fresh flowers. Share your date and we will craft a proposal within a day.
+              Custom wedding garlands designed around your muhurtham, colours and traditions – for temple weddings, void deck
+              celebrations, hotel receptions and ROM ceremonies across Singapore. Share your date and we will craft a proposal within a day.
             </SectionHeading>
             <ul className="mt-8 grid gap-3 text-ivory/85 sm:grid-cols-2">
-              {["Custom rose & jasmine varmala", "Bridal jada & veni", "Mandap & stage decoration", "Wedding car flower decoration", "Nichayathartham garlands", "Seemantham & valaikaapu flowers"].map((t) => (
+              {["Custom rose & jasmine varmala", "Bridal jada & veni", "Temple & void deck wedding decor", "ROM solemnisation bouquets", "Wedding car flower decoration", "Nichayathartham & seemantham flowers"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><span className="text-marigold">✿</span>{t}</li>
               ))}
             </ul>
@@ -188,7 +188,7 @@ export default async function HomePage() {
       {/* ───────────── OCCASIONS ───────────── */}
       <section className="mx-auto max-w-7xl px-4 pt-24">
         <SectionHeading eyebrow="Shop by occasion" title={<>Flowers that <span className="italic text-kumkum">say it</span> for you</>} />
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
           {occasions.map((o) => (
             <Link key={o.name} href={o.href} className="group rounded-3xl border border-maroon/10 bg-white p-6 text-center transition hover:-translate-y-1 hover:border-marigold hover:shadow-xl">
               <span className="text-4xl transition group-hover:scale-125 inline-block">{o.emoji}</span>
@@ -213,9 +213,9 @@ export default async function HomePage() {
         <div className="grid gap-4 rounded-[2.5rem] bg-gradient-to-br from-marigold/15 via-white to-blush/30 p-8 ring-1 ring-maroon/10 md:grid-cols-4 md:p-12">
           {[
             ["🌸", "100% fresh guarantee", "Not happy with freshness? We replace it, no questions asked."],
-            ["⚡", "Same-day delivery", `Order by 2 PM for delivery today across ${site.address.city}.`],
+            ["⚡", "Same-day delivery", `Order by ${site.sameDayCutoff} for delivery today, anywhere in Singapore.`],
             ["🤲", "Hand-strung by artisans", "Traditional malai craft passed down generations."],
-            ["💳", "COD & UPI", "Pay on delivery with cash, GPay, PhonePe or Paytm."],
+            ["💳", "PayNow & cash", "Pay by PayNow or cash on delivery. Prices in SGD, GST included."],
           ].map(([i, t, d]) => (
             <div key={t} className="p-2">
               <span className="text-3xl">{i}</span>
@@ -234,22 +234,36 @@ export default async function HomePage() {
           </div>
           <div className="prose-petal columns-1 gap-10 md:columns-2">
             <p>
-              <strong>{site.name}</strong> is a family-run florist specialising in traditional South Indian flower garlands and modern bouquets.
-              Whether you are searching for a <strong>wedding garland online</strong>, a fragrant <strong>jasmine garland</strong> for Friday pooja,
-              or a <strong>rose bouquet delivery</strong> for an anniversary, every order is prepared fresh on the day it reaches you.
+              <strong>{site.name}</strong> is a {site.neighbourhood} florist specialising in traditional South Indian flower garlands and modern
+              bouquets for Singapore. Whether you are searching for a <strong>wedding garland in Singapore</strong>, a fragrant{" "}
+              <strong>jasmine garland</strong> for Friday pooja, or <strong>same-day flower delivery</strong> for an anniversary, every order is
+              prepared fresh on the day it reaches you.
             </p>
             <p>
-              Our <Link href="/collections/wedding-garlands">kalyana malai and varmala</Link> are tied with roses, jasmine, tuberose and lotus,
-              finished with zari tassels and custom-sized for the bride and groom. For temples and homes we offer{" "}
-              <Link href="/collections/pooja-flowers">pooja flowers</Link>, tulsi mala and lotus, while our{" "}
+              Our <Link href="/collections/wedding-garlands">kalyana malai and varmala</Link> are tied with roses, jasmine, tuberose and lotus for
+              temple weddings, void deck celebrations and hotel receptions. For Deepavali, Thaipusam, Pongal and daily worship we offer{" "}
+              <Link href="/collections/pooja-flowers">pooja flowers</Link>, thoranam, tulsi mala and lotus, while our{" "}
               <Link href="/collections/hair-flowers">malli poo and gajra</Link> are woven every morning.
             </p>
             <p>
-              Looking for a gift? Our <Link href="/collections/flower-bouquets">fresh flower bouquets</Link> – red roses, oriental lilies, orchids,
-              sunflowers and gerberas – come hand-tied with a free message card and same-day delivery to {site.serviceAreas.slice(0, 6).join(", ")}.
+              Looking for a gift? Our <Link href="/collections/flower-bouquets">flower bouquets</Link> – red roses, Vanda Miss Joaquim orchids,
+              ROM posies, graduation sunflowers and gerberas – come hand-tied with a free message card and same-day delivery to{" "}
+              {site.serviceAreas.slice(0, 8).join(", ")} and the rest of the island.
             </p>
           </div>
         </div>
+      </section>
+
+      {/* ───────────── AREAS ───────────── */}
+      <section className="mx-auto max-w-5xl px-4 pb-24 text-center">
+        <SectionHeading eyebrow="Islandwide delivery" title={<>Fresh flowers, <span className="italic text-kumkum">anywhere in Singapore</span></>}>
+          Hand-tied in {site.neighbourhood} and delivered the same day to every neighbourhood – HDB, condos, offices, hospitals and temples.
+        </SectionHeading>
+        <ul className="mt-10 flex flex-wrap justify-center gap-2.5">
+          {site.serviceAreas.map((a) => (
+            <li key={a} className="rounded-full border border-maroon/10 bg-white px-4 py-2 text-sm text-ink/75">📍 Flower delivery {a}</li>
+          ))}
+        </ul>
       </section>
 
       {/* ───────────── FAQ ───────────── */}

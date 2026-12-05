@@ -10,9 +10,10 @@ export default function Terms() {
       <div className="prose-petal mt-8">
         <h2>Delivery</h2>
         <ul>
-          <li>Same-day delivery for orders placed before 2 PM within our service areas in {site.address.city}</li>
-          <li>Free delivery above ₹{site.freeDeliveryAbove}; a ₹{site.deliveryFee} fee applies below that</li>
-          <li>Delivery slots are a best-effort window; festival days may see slight delays</li>
+          <li>Same-day islandwide delivery across Singapore for orders placed before {site.sameDayCutoff}</li>
+          <li>Free islandwide delivery above S${site.freeDeliveryAbove}; a S${site.deliveryFee} fee applies below that</li>
+          <li>Delivery slots are a best-effort window; Deepavali, Thaipusam and Valentine’s Day may see slight delays</li>
+          <li>Prices are in Singapore dollars (SGD)</li>
         </ul>
         <h2>Substitutions</h2>
         <p>Flowers are natural and seasonal. If a flower is unavailable we may substitute it with one of equal or higher value while keeping the design and colours.</p>

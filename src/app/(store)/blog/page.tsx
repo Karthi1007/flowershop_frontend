@@ -23,7 +23,7 @@ export default function BlogIndex() {
               <Link href={`/blog/${p.slug}`}>
                 <div className="relative aspect-[4/3] bg-cream"><Image src={p.image} alt="" fill unoptimized className="object-cover transition duration-700 group-hover:scale-105" /></div>
                 <div className="p-6">
-                  <p className="text-xs uppercase tracking-widest text-saffron">{new Date(p.date).toLocaleDateString("en-IN", { dateStyle: "medium" })} · {p.readMins} min read</p>
+                  <p className="text-xs uppercase tracking-widest text-saffron">{new Date(p.date).toLocaleDateString("en-SG", { dateStyle: "medium" })} · {p.readMins} min read</p>
                   <h2 className="mt-2 font-display text-2xl font-bold leading-tight text-maroon group-hover:text-kumkum">{p.title}</h2>
                   <p className="mt-2 text-sm text-ink/65">{p.description}</p>
                 </div>

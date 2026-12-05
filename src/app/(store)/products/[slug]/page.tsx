@@ -8,7 +8,7 @@ import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/AddToCart";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
-import { categoryOf, discount, inr } from "@/lib/format";
+import { categoryOf, discount, money } from "@/lib/format";
 import { absoluteUrl, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = data.product;
   const cat = categoryOf(p);
   const title = p.metaTitle || `${p.name} – Buy Online${cat ? ` | ${cat.name}` : ""}`;
-  const description = p.metaDescription || `${p.shortDescription ?? ""} Order online at ${inr(p.price)} with same-day delivery in ${site.address.city}.`.trim();
+  const description = p.metaDescription || `${p.shortDescription ?? ""} Order online at ${money(p.price)} with same-day islandwide delivery in Singapore.`.trim();
   const img = p.images?.[0];
   return {
     title,
@@ -81,15 +81,15 @@ async function ProductDetail({ params }: Props) {
             <p className="mt-3 text-sm text-ink/70"><span className="text-marigold">★★★★★</span> {p.rating.toFixed(1)} · {p.reviewCount} happy customers</p>
           ) : null}
           <div className="mt-6 flex items-end gap-3">
-            <span className="font-display text-5xl font-bold text-maroon">{inr(p.price)}</span>
+            <span className="font-display text-5xl font-bold text-maroon">{money(p.price)}</span>
             {off > 0 && (
               <>
-                <span className="pb-1.5 text-xl text-ink/40 line-through">{inr(p.mrp!)}</span>
+                <span className="pb-1.5 text-xl text-ink/40 line-through">{money(p.mrp!)}</span>
                 <span className="mb-2 rounded-full bg-kumkum px-3 py-1 text-xs font-bold text-ivory">Save {off}%</span>
               </>
             )}
           </div>
-          <p className="mt-1 text-xs text-ink/50">Inclusive of all taxes</p>
+          <p className="mt-1 text-xs text-ink/50">Price in SGD, inclusive of GST</p>
           {p.shortDescription && <p className="mt-6 text-lg leading-relaxed text-ink/75">{p.shortDescription}</p>}
 
           <div className="mt-8"><AddToCart product={p} /></div>
@@ -110,7 +110,7 @@ async function ProductDetail({ params }: Props) {
           </dl>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {[["🌅", "Strung this morning"], ["🛵", "Same-day delivery"], ["💵", "COD & UPI"]].map(([i, t]) => (
+            {[["🌅", "Strung this morning"], ["🛵", "Same-day delivery"], ["💵", "Cash & PayNow"]].map(([i, t]) => (
               <div key={t} className="flex items-center gap-2 rounded-2xl bg-cream/70 px-4 py-3 text-sm font-medium text-maroon"><span className="text-xl">{i}</span>{t}</div>
             ))}
           </div>
@@ -155,12 +155,12 @@ async function ProductDetail({ params }: Props) {
           offers: {
             "@type": "Offer",
             url: absoluteUrl(`/products/${p.slug}`),
-            priceCurrency: "INR",
+            priceCurrency: "SGD",
             price: p.price,
             availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             itemCondition: "https://schema.org/NewCondition",
             seller: { "@id": absoluteUrl("/#business") },
-            areaServed: site.address.city,
+            areaServed: { "@type": "Country", name: "Singapore" },
           },
         }}
       />
