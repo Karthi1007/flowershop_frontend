@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #7a1631;
+  --color-maroon-deep: #4a0d1e;
+  --color-kumkum: #b3123b;
+  --color-gold: #c9a227;
+  --color-gold-light: #e9cf7a;
+  --color-marigold: #f29f05;
+  --color-saffron: #e8772e;
+  --color-ivory: #fff8ec;
+  --color-cream: #f7ecd8;
+  --color-leaf: #2f5d3a;
+  --color-ink: #2a1215;
+  --color-blush: #f6b8c8;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-tamil: var(--font-tamil), serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-sway: sway 5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-12px) }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0) }
+    to { transform: translateX(-50%) }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1.2deg) }
+    50% { transform: rotate(1.2deg) }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-marigold); color: var(--color-maroon-deep); }
+
+/* Kolam dot grid – used as a subtle background texture */
+.kolam {
+  background-image:
+    radial-gradient(circle at 20px 20px, rgb(122 22 49 / .13) 1.6px, transparent 1.8px),
+    linear-gradient(45deg, transparent 48.5%, rgb(122 22 49 / .045) 49%, rgb(122 22 49 / .045) 51%, transparent 51.5%),
+    linear-gradient(-45deg, transparent 48.5%, rgb(122 22 49 / .045) 49%, rgb(122 22 49 / .045) 51%, transparent 51.5%);
+  background-size: 40px 40px;
+}
+.kolam-light {
+  background-image: radial-gradient(circle at 20px 20px, rgb(255 248 236 / .14) 1.6px, transparent 1.8px);
+  background-size: 40px 40px;
+}
+
+/* Temple-arch frame used on product & category images */
+.arch { border-radius: 999px 999px 1.25rem 1.25rem; }
+
+/* Falling petals */
+.petal {
+  position: absolute; top: -40px; width: 14px; height: 18px; border-radius: 80% 0 80% 0;
+  opacity: .85; pointer-events: none;
+  animation: petal-fall linear infinite;
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift, 60px), 110vh, 0) rotate(540deg); }
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; padding: .8rem 1.6rem; font-weight: 600; letter-spacing: .01em;
+  transition: transform .2s, box-shadow .2s, background-color .2s, color .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--color-maroon); color: var(--color-ivory); box-shadow: 0 10px 24px -10px rgb(122 22 49 / .7); }
+.btn-primary:hover { background: var(--color-kumkum); box-shadow: 0 14px 30px -10px rgb(179 18 59 / .7); }
+.btn-gold { background: linear-gradient(135deg, var(--color-gold-light), var(--color-marigold)); color: var(--color-maroon-deep); box-shadow: 0 10px 24px -10px rgb(242 159 5 / .8); }
+.btn-gold:hover { filter: brightness(1.05); }
+.btn-outline { border: 1.5px solid currentColor; }
+.btn-outline:hover { background: var(--color-maroon); color: var(--color-ivory); border-color: var(--color-maroon); }
+
+.input {
+  width: 100%; border-radius: .9rem; border: 1px solid rgb(122 22 49 / .18); background: #fff;
+  padding: .75rem 1rem; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.input:focus { border-color: var(--color-marigold); box-shadow: 0 0 0 4px rgb(242 159 5 / .18); }
+
+.eyebrow { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; color: var(--color-saffron); }
+
+/* Prose for blog & long SEO copy */
+.prose-petal h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-maroon); margin: 2rem 0 .75rem; line-height: 1.15; }
+.prose-petal h3 { font-weight: 600; font-size: 1.15rem; color: var(--color-maroon-deep); margin: 1.5rem 0 .5rem; }
+.prose-petal p { margin: 0 0 1rem; line-height: 1.8; color: rgb(42 18 21 / .82); }
+.prose-petal ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.prose-petal li { position: relative; padding-left: 1.6rem; margin-bottom: .5rem; line-height: 1.7; color: rgb(42 18 21 / .82); }
+.prose-petal li::before { content: "✿"; position: absolute; left: 0; color: var(--color-marigold); }
+.prose-petal a { color: var(--color-kumkum); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .petal { display: none; }
+}
+
+/* Cormorant uses old-style figures by default; prices & stats read better with lining figures */
+.font-display { font-variant-numeric: lining-nums; }
