@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Outfit, Noto_Serif_Tamil } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
-import { CartProvider } from "@/components/CartProvider";
+import StoreProvider from "@/store/StoreProvider";
 
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-SG" className={`${cormorant.variable} ${outfit.variable} ${tamil.variable}`}>
       <body className="min-h-screen">
-        <CartProvider>{children}</CartProvider>
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );

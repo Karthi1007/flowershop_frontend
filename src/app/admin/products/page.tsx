@@ -1,35 +1,30 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
-import { api, refreshStorefront } from "@/lib/client-api";
+import { useEffect, useState } from "react";
+import { useDeleteProductMutation, useGetProductsQuery, useSaveProductMutation } from "@/store/api";
 import { categoryOf, money } from "@/lib/format";
-import type { Paged, Product } from "@/lib/types";
+import type { Product } from "@/lib/types";
 import { Card, Empty, PageTitle } from "@/components/admin/ui";
 
 export default function ProductsAdmin() {
-  const [data, setData] = useState<Paged<Product> | null>(null);
   const [q, setQ] = useState("");
+  const [search, setSearch] = useState(""); // debounced copy of q
   const [page, setPage] = useState(1);
-
-  const load = useCallback(() => {
-    api<Paged<Product>>(`/products?all=true&limit=20&sort=newest&page=${page}&q=${encodeURIComponent(q)}`).then(setData);
-  }, [page, q]);
   useEffect(() => {
-    const t = setTimeout(load, 250);
+    const t = setTimeout(() => setSearch(q.trim()), 250);
     return () => clearTimeout(t);
-  }, [load]);
+  }, [q]);
+  const { data } = useGetProductsQuery({ all: true, limit: 20, sort: "newest", page, q: search });
+  const [saveProduct] = useSaveProductMutation();
+  const [deleteProduct] = useDeleteProductMutation();
 
   async function toggle(p: Product, field: "isActive" | "isFeatured" | "isBestSeller") {
-    await api(`/products/${p._id}`, { method: "PUT", json: { [field]: !p[field] } });
-    load();
-    refreshStorefront();
+    await saveProduct({ id: p._id, body: { [field]: !p[field] } });
   }
   async function remove(p: Product) {
     if (!confirm(`Delete “${p.name}”? This cannot be undone.`)) return;
-    await api(`/products/${p._id}`, { method: "DELETE" });
-    load();
-    refreshStorefront();
+    await deleteProduct(p._id);
   }
 
   return (

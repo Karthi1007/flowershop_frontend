@@ -1,14 +1,15 @@
 "use client";
 import Link from "next/link";
-import { useCart } from "./CartProvider";
+import { useCart } from "@/store/hooks";
 import ProductImage from "./ProductImage";
 import { money } from "@/lib/format";
-import { site } from "@/lib/site";
+import type { DeliverySettings } from "@/lib/delivery";
+import DeliveryChecker from "./DeliveryChecker";
 
-export default function CartDrawer() {
+export default function CartDrawer({ delivery }: { delivery: DeliverySettings }) {
   const { items, open, setOpen, setQty, remove, subtotal } = useCart();
-  const toFree = Math.max(0, site.freeDeliveryAbove - subtotal);
-  const pct = Math.min(100, (subtotal / site.freeDeliveryAbove) * 100);
+  const toFree = delivery.freeAboveAmount > 0 ? Math.max(0, delivery.freeAboveAmount - subtotal) : 0;
+  const pct = delivery.freeAboveAmount > 0 ? Math.min(100, (subtotal / delivery.freeAboveAmount) * 100) : 0;
 
   return (
     <div className={`fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
@@ -23,10 +24,10 @@ export default function CartDrawer() {
           <button onClick={() => setOpen(false)} className="text-3xl leading-none text-maroon" aria-label="Close cart">×</button>
         </div>
 
-        {items.length > 0 && (
+        {items.length > 0 && delivery.freeAboveAmount > 0 && (
           <div className="px-6 pt-4">
             <p className="text-sm text-ink/70">
-              {toFree > 0 ? <>Add <b className="text-kumkum">{money(toFree)}</b> more for <b>free delivery</b> 🌼</> : <>Yay! You’ve unlocked <b className="text-leaf">free delivery</b> 🎉</>}
+              {toFree > 0 ? <>Add <b className="text-kumkum">{money(toFree)}</b> more for <b>free delivery anywhere</b> 🌼</> : <>Yay! You’ve unlocked <b className="text-leaf">free delivery</b> 🎉</>}
             </p>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-cream">
               <div className="h-full rounded-full bg-gradient-to-r from-marigold to-kumkum transition-all" style={{ width: `${pct}%` }} />
@@ -67,6 +68,11 @@ export default function CartDrawer() {
               ))}
             </ul>
           )}
+          {items.length > 0 && (
+            <div className="mt-5">
+              <DeliveryChecker settings={delivery} subtotal={subtotal} compact />
+            </div>
+          )}
         </div>
 
         {items.length > 0 && (
@@ -76,7 +82,7 @@ export default function CartDrawer() {
               <b className="text-maroon">{money(subtotal)}</b>
             </div>
             <Link href="/checkout" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">Checkout securely →</Link>
-            <p className="mt-2 text-center text-xs text-ink/50">Cash on delivery & PayNow available</p>
+            <p className="mt-2 text-center text-xs text-ink/50">💵 Cash on delivery · delivery charge confirmed at checkout</p>
           </div>
         )}
       </aside>

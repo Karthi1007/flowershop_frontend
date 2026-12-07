@@ -1,9 +1,9 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { api } from "@/lib/client-api";
+import { useEffect, useState } from "react";
+import { errorMessage, useGetOrderQuery, useGetOrdersQuery, useUpdateOrderMutation } from "@/store/api";
 import { STATUS_LABEL, money } from "@/lib/format";
-import type { Order, Paged } from "@/lib/types";
+import type { Order } from "@/lib/types";
 import { Card, Empty, PageTitle, StatusPill } from "./ui";
 
 const STATUSES = ["pending", "confirmed", "preparing", "out-for-delivery", "delivered", "cancelled"];
@@ -15,28 +15,30 @@ export default function OrdersAdmin() {
   const status = sp.get("status") || "";
   const openId = sp.get("open");
   const [q, setQ] = useState("");
-  const [data, setData] = useState<Paged<Order> | null>(null);
-  const [sel, setSel] = useState<Order | null>(null);
-
-  const load = useCallback(() => {
-    api<Paged<Order>>(`/orders?limit=50&status=${status}&q=${encodeURIComponent(q)}`).then(setData);
-  }, [status, q]);
+  const [search, setSearch] = useState(""); // debounced copy of q
   useEffect(() => {
-    const t = setTimeout(load, 250);
+    const t = setTimeout(() => setSearch(q.trim()), 250);
     return () => clearTimeout(t);
-  }, [load]);
-  useEffect(() => {
-    if (openId) api<Order>(`/orders/${openId}`).then(setSel).catch(() => {});
-  }, [openId]);
+  }, [q]);
+  const { data } = useGetOrdersQuery({ status, q: search });
+
+  // The order open in the side panel (?open=<id> links from the overview open it directly)
+  const [selId, setSelId] = useState<string | null>(openId);
+  const { data: detail } = useGetOrderQuery(selId!, { skip: !selId });
+  const sel = selId ? detail ?? data?.items.find((o) => o._id === selId) ?? null : null;
+  const setSel = (o: Order | null) => setSelId(o?._id ?? null);
+  const [updateOrder] = useUpdateOrderMutation();
 
   const nav = (s: string) => router.push(`/admin/orders${s ? `?status=${s}` : ""}`);
 
   async function update(patch: Partial<Order>) {
     if (!sel) return;
     if (patch.status === "cancelled" && !confirm("Cancel this order? Stock will be returned.")) return;
-    const o = await api<Order>(`/orders/${sel._id}`, { method: "PATCH", json: patch });
-    setSel(o);
-    load();
+    try {
+      await updateOrder({ id: sel._id, status: patch.status, paymentStatus: patch.paymentStatus }).unwrap();
+    } catch (err) {
+      alert(errorMessage(err));
+    }
   }
 
   return (
@@ -106,7 +108,7 @@ export default function OrdersAdmin() {
               {sel.items.map((i) => (
                 <li key={i.name} className="flex justify-between py-2"><span>{i.name} × {i.quantity}</span><span className="tabular-nums">{money(i.price * i.quantity)}</span></li>
               ))}
-              <li className="flex justify-between py-2 text-ink/60"><span>Delivery</span><span>{money(sel.deliveryFee)}</span></li>
+              <li className="flex justify-between py-2 text-ink/60"><span>Delivery{sel.deliveryDistanceKm != null ? ` · ${sel.deliveryDistanceKm} km` : ""}{sel.deliveryRule ? <span className="block text-xs">{sel.deliveryRule}</span> : null}</span><span>{sel.deliveryFee ? money(sel.deliveryFee) : "FREE"}</span></li>
               <li className="flex justify-between py-2 text-lg font-bold text-maroon"><span>Total</span><span>{money(sel.total)}</span></li>
             </ul>
           </aside>

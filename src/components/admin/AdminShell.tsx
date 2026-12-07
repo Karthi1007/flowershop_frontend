@@ -3,7 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { api, session, type SessionUser } from "@/lib/client-api";
+import { errorMessage, useLoginMutation, useMeQuery } from "@/store/api";
+import { useAppDispatch, useSession } from "@/store/hooks";
+import { setUser } from "@/store/slices/authSlice";
 import PasswordInput from "@/components/PasswordInput";
 
 const NAV = [
@@ -12,25 +14,24 @@ const NAV = [
   { href: "/admin/products", label: "Products", icon: "🌸" },
   { href: "/admin/categories", label: "Categories", icon: "🗂" },
   { href: "/admin/enquiries", label: "Enquiries", icon: "💬" },
+  { href: "/admin/delivery", label: "Delivery charges", icon: "🛵" },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<SessionUser | null | undefined>(undefined);
+  const { user, token, hydrated, signOut } = useSession();
+  const dispatch = useAppDispatch();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  // Re-validate the stored token with the API (a 401 logs out automatically in the RTK base query)
+  const me = useMeQuery(undefined, { skip: !token });
   useEffect(() => {
-    const sync = () => setUser(session.user);
-    sync();
-    window.addEventListener("pw-session", sync);
-    // re-validate the stored token with the API
-    if (session.token) api<{ user: SessionUser }>("/auth/me").then((r) => setUser(r.user)).catch(() => setUser(null));
-    return () => window.removeEventListener("pw-session", sync);
-  }, []);
+    if (me.data?.user) dispatch(setUser(me.data.user));
+  }, [me.data, dispatch]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close sidebar on navigation (mobile)
   useEffect(() => setOpen(false), [pathname]);
 
-  if (user === undefined) return <div className="grid min-h-screen place-items-center text-maroon">Loading…</div>;
+  if (!hydrated || (token && me.isLoading)) return <div className="grid min-h-screen place-items-center text-maroon">Loading…</div>;
   if (!user || user.role !== "admin") return <AdminLogin notAdmin={!!user} />;
 
   return (
@@ -51,7 +52,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <div className="mt-auto space-y-2 border-t border-white/10 pt-4 text-sm">
             <Link href="/" target="_blank" className="block rounded-lg px-4 py-2 text-ivory/70 hover:bg-white/10">↗ View storefront</Link>
             <div className="px-4 text-ivory/50">{user.email}</div>
-            <button onClick={() => session.clear()} className="w-full rounded-lg px-4 py-2 text-left text-marigold hover:bg-white/10">Log out</button>
+            <button onClick={signOut} className="w-full rounded-lg px-4 py-2 text-left text-marigold hover:bg-white/10">Log out</button>
           </div>
         </div>
       </aside>
@@ -71,20 +72,18 @@ function AdminLogin({ notAdmin }: { notAdmin: boolean }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(notAdmin ? "This account does not have admin access." : "");
-  const [busy, setBusy] = useState(false);
+  const [login, { isLoading: busy }] = useLoginMutation();
+  const { signIn } = useSession();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
     setError("");
     try {
-      const r = await api<{ token: string; user: SessionUser }>("/auth/login", { method: "POST", json: { email, password } });
+      const r = await login({ email, password }).unwrap();
       if (r.user.role !== "admin") throw new Error("This account does not have admin access.");
-      session.set(r.token, r.user);
+      signIn(r.token, r.user);
     } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
+      setError(errorMessage(err));
     }
   }
 

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { api } from "@/lib/client-api";
+import { errorMessage, useLazyTrackOrderQuery } from "@/store/api";
 import { STATUS_LABEL, money, sgPhone } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
@@ -11,19 +11,16 @@ export default function TrackOrder() {
   const [phone, setPhone] = useState("");
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [trackOrder, { isFetching: busy }] = useLazyTrackOrderQuery();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
     setError("");
     setOrder(null);
     try {
-      setOrder(await api<Order>(`/orders/track?orderNumber=${encodeURIComponent(no.trim())}&phone=${encodeURIComponent(sgPhone(phone))}`));
+      setOrder(await trackOrder({ orderNumber: no.trim(), phone: sgPhone(phone) }).unwrap());
     } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
+      setError(errorMessage(err));
     }
   }
 

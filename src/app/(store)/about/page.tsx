@@ -4,6 +4,8 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import SectionHeading from "@/components/SectionHeading";
 import { site } from "@/lib/site";
+import { getDeliverySettings } from "@/lib/api";
+import { freeDeliveryText } from "@/lib/delivery";
 
 export const metadata: Metadata = {
   title: "About Us – Traditional Indian Florists in Little India, Singapore",
@@ -11,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const delivery = await getDeliverySettings();
   return (
     <div className="kolam">
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 lg:grid-cols-2">
@@ -44,7 +47,7 @@ export default function AboutPage() {
           {[
             ["Freshness first", "Every order is made on the day of delivery. No refrigerated, pre-made stock."],
             ["Hand-crafted", "Garlands, gajra and jada strung by skilled artisans using traditional techniques."],
-            ["Honest pricing", "Clear prices in SGD including GST, free islandwide delivery above S$" + site.freeDeliveryAbove + " and no hidden charges."],
+            ["Honest pricing", `Clear prices in SGD including GST, ${freeDeliveryText(delivery).toLowerCase()}, simple distance-based delivery beyond that and cash on delivery.`],
           ].map(([t, d]) => (
             <div key={t} className="rounded-3xl bg-white p-8 ring-1 ring-maroon/10">
               <h2 className="font-display text-2xl font-bold text-maroon">{t}</h2>

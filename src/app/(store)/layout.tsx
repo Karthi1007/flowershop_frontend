@@ -3,20 +3,21 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
-import { getCategories } from "@/lib/api";
+import { getCategories, getDeliverySettings } from "@/lib/api";
+import { freeDeliveryText } from "@/lib/delivery";
 import { absoluteUrl, site } from "@/lib/site";
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const categories = await getCategories();
+  const [categories, delivery] = await Promise.all([getCategories(), getDeliverySettings()]);
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-maroon focus:px-4 focus:py-2 focus:text-ivory">
         Skip to content
       </a>
-      <Header categories={categories.map(({ name, slug }) => ({ name, slug }))} />
+      <Header categories={categories.map(({ name, slug }) => ({ name, slug }))} deliveryNote={freeDeliveryText(delivery)} />
       <main id="main">{children}</main>
       <Footer categories={categories} />
-      <CartDrawer />
+      <CartDrawer delivery={delivery} />
       <WhatsAppButton />
       <JsonLd
         data={[
@@ -33,7 +34,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
             email: site.email,
             priceRange: "$$",
             currenciesAccepted: "SGD",
-            paymentAccepted: "Cash, PayNow",
+            paymentAccepted: "Cash",
             address: {
               "@type": "PostalAddress",
               streetAddress: site.address.street,

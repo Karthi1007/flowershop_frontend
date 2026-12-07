@@ -1,29 +1,14 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { api } from "@/lib/client-api";
+import { errorMessage, useGetStatsQuery } from "@/store/api";
 import { money } from "@/lib/format";
-import type { Order } from "@/lib/types";
 import { Card, PageTitle, StatusPill } from "@/components/admin/ui";
 import RevenueChart from "@/components/admin/RevenueChart";
 
-type Stats = {
-  revenue: number; orderCount: number; pendingOrders: number; productCount: number; customers: number; newEnquiries: number;
-  lowStock: { name: string; stock: number; slug: string }[];
-  series: { date: string; revenue: number; orders: number }[];
-  byStatus: { _id: string; count: number }[];
-  topProducts: { _id: string; qty: number; revenue: number }[];
-  recentOrders: Order[];
-};
-
 export default function Overview() {
-  const [s, setS] = useState<Stats | null>(null);
-  const [err, setErr] = useState("");
-  useEffect(() => {
-    api<Stats>("/dashboard/stats").then(setS).catch((e) => setErr(e.message));
-  }, []);
+  const { data: s, error } = useGetStatsQuery();
 
-  if (err) return <p className="text-kumkum">{err}</p>;
+  if (error) return <p className="text-kumkum">{errorMessage(error)}</p>;
   if (!s) return <div className="grid gap-4 md:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-28 animate-pulse rounded-2xl bg-white" />)}</div>;
 
   const greeting = (() => {

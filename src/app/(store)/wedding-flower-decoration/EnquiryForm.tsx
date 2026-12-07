@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
-import { api } from "@/lib/client-api";
+import { errorMessage, useCreateEnquiryMutation } from "@/store/api";
 
 export default function EnquiryForm({ defaultType = "Wedding" }: { defaultType?: string }) {
   const [form, setForm] = useState({ name: "", phone: "", email: "", eventType: defaultType, eventDate: "", message: "" });
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [error, setError] = useState("");
+  const [createEnquiry] = useCreateEnquiryMutation();
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
 
   async function submit(e: React.FormEvent) {
@@ -13,10 +14,10 @@ export default function EnquiryForm({ defaultType = "Wedding" }: { defaultType?:
     setState("busy");
     setError("");
     try {
-      await api("/enquiries", { method: "POST", json: { ...form, eventDate: form.eventDate || undefined } });
+      await createEnquiry({ ...form, eventDate: form.eventDate || undefined }).unwrap();
       setState("done");
     } catch (err) {
-      setError((err as Error).message);
+      setError(errorMessage(err));
       setState("idle");
     }
   }

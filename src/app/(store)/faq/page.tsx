@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Faq from "@/components/Faq";
 import { homeFaqs } from "@/lib/content";
+import { getDeliverySettings } from "@/lib/api";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,13 +18,14 @@ const more = [
   { q: "Will my bouquet look exactly like the picture?", a: "We match the design closely. Occasionally a flower may be substituted with one of equal or higher value depending on seasonal availability – we will always keep the look and colours." },
 ];
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const delivery = await getDeliverySettings();
   return (
     <div className="kolam">
       <div className="mx-auto max-w-4xl px-4 py-12">
         <Breadcrumbs items={[{ name: "FAQs", href: "/faq" }]} />
         <h1 className="mt-6 font-display text-5xl font-bold text-maroon">Frequently asked questions</h1>
-        <div className="mt-10"><Faq items={[...homeFaqs, ...more]} /></div>
+        <div className="mt-10"><Faq items={[...homeFaqs(delivery), ...more]} /></div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useCart } from "./CartProvider";
+import { useCart } from "@/store/hooks";
 
 type P = { _id: string; slug: string; name: string; price: number; images: string[]; stock: number };
 

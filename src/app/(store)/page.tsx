@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getCategories, getProducts } from "@/lib/api";
+import { getCategories, getDeliverySettings, getProducts } from "@/lib/api";
 import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
 import Toran from "@/components/Toran";
@@ -10,10 +10,11 @@ import { flowerNames, homeFaqs, occasions } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default async function HomePage() {
-  const [categories, featured, bestsellers] = await Promise.all([
+  const [categories, featured, bestsellers, delivery] = await Promise.all([
     getCategories(),
     getProducts({ featured: true, limit: 8 }),
     getProducts({ bestseller: true, limit: 4, sort: "rating" }),
+    getDeliverySettings(),
   ]);
 
   return (
@@ -49,7 +50,7 @@ export default async function HomePage() {
               {[
                 ["5 AM", "Strung daily"],
                 ["Islandwide", "Same-day delivery"],
-                [`S$${site.freeDeliveryAbove}+`, "Free delivery"],
+                [`${delivery.freeRadiusKm} km`, "Free delivery radius"],
               ].map(([n, l]) => (
                 <div key={l}>
                   <dt className="font-display text-3xl font-bold text-maroon">{n}</dt>
@@ -215,7 +216,7 @@ export default async function HomePage() {
             ["🌸", "100% fresh guarantee", "Not happy with freshness? We replace it, no questions asked."],
             ["⚡", "Same-day delivery", `Order by ${site.sameDayCutoff} for delivery today, anywhere in Singapore.`],
             ["🤲", "Hand-strung by artisans", "Traditional malai craft passed down generations."],
-            ["💳", "PayNow & cash", "Pay by PayNow or cash on delivery. Prices in SGD, GST included."],
+            ["💵", "Cash on delivery", `Pay when your flowers arrive. Free delivery within ${delivery.freeRadiusKm} km of ${delivery.shopLabel}.`],
           ].map(([i, t, d]) => (
             <div key={t} className="p-2">
               <span className="text-3xl">{i}</span>
@@ -269,7 +270,7 @@ export default async function HomePage() {
       {/* ───────────── FAQ ───────────── */}
       <section className="mx-auto max-w-4xl px-4 pb-8">
         <SectionHeading eyebrow="Good to know" title={<>Questions, <span className="italic text-kumkum">answered</span></>} />
-        <div className="mt-10"><Faq items={homeFaqs} /></div>
+        <div className="mt-10"><Faq items={homeFaqs(delivery)} /></div>
       </section>
     </>
   );

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Link from "next/link";
-import { getCategories, getCategory, getProducts } from "@/lib/api";
+import { getCategories, getCategory, getDeliverySettings, getProducts } from "@/lib/api";
+import { freeDeliveryText } from "@/lib/delivery";
 import ProductCard from "@/components/ProductCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Toran from "@/components/Toran";
@@ -42,12 +43,12 @@ export default function CollectionPage({ params }: Props) {
 
 async function Collection({ params }: Props) {
   const { slug } = await params;
-  const [category, products] = await Promise.all([getCategory(slug), getProducts({ category: slug, limit: 48 })]);
+  const [category, products, delivery] = await Promise.all([getCategory(slug), getProducts({ category: slug, limit: 48 }), getDeliverySettings()]);
   if (!category) notFound();
 
   const faqs = [
     { q: `How early should I order ${category.name.toLowerCase()}?`, a: `Most ${category.name.toLowerCase()} can be delivered the same day if ordered before ${site.sameDayCutoff}. For weddings, bulk or customised orders please book 2–3 days ahead so we can source the best flowers.` },
-    { q: `Do you deliver ${category.name.toLowerCase()} islandwide in Singapore?`, a: `Yes – we deliver to ${site.serviceAreas.join(", ")} and nearby localities. Delivery is free on orders above S$${site.freeDeliveryAbove}.` },
+    { q: `Do you deliver ${category.name.toLowerCase()} islandwide in Singapore?`, a: `Yes – we deliver to ${site.serviceAreas.join(", ")} and nearby localities. ${freeDeliveryText(delivery)}; further away a small distance-based charge applies – check yours by postal code before you order.` },
     { q: "Can I request a custom design?", a: "Of course. Message us on WhatsApp with a photo or describe the colours, flowers and size you have in mind and our florists will make it for you." },
   ];
 
@@ -87,7 +88,7 @@ async function Collection({ params }: Props) {
             <li>Made fresh the same day – never pre-made or refrigerated stock</li>
             <li>Same-day islandwide delivery in Singapore for orders before {site.sameDayCutoff}</li>
             <li>Custom sizes, colours and flowers on request</li>
-            <li>Cash on delivery and PayNow accepted</li>
+            <li>{freeDeliveryText(delivery)} · cash on delivery</li>
           </ul>
           {category.keywords?.length ? <p className="text-sm text-ink/50">Popular searches: {category.keywords.join(" · ")}</p> : null}
         </div>

@@ -1,19 +1,20 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { API_URL, api, refreshStorefront, session } from "@/lib/client-api";
+import { useState } from "react";
+import { errorMessage, useCreateCategoryMutation, useDeleteCategoryMutation, useGetCategoriesQuery, useUpdateCategoryMutation, useUploadImagesMutation } from "@/store/api";
 import type { Category } from "@/lib/types";
 import { Card, PageTitle } from "@/components/admin/ui";
 
 const blank = { name: "", slug: "", tagline: "", description: "", image: "", metaTitle: "", metaDescription: "", keywords: "", order: 0, isActive: true };
 
 export default function CategoriesAdmin() {
-  const [cats, setCats] = useState<Category[]>([]);
+  const { data: cats = [] } = useGetCategoriesQuery({ all: true });
+  const [createCategory] = useCreateCategoryMutation();
+  const [updateCategory] = useUpdateCategoryMutation();
+  const [deleteCategory] = useDeleteCategoryMutation();
+  const [uploadImages] = useUploadImagesMutation();
   const [edit, setEdit] = useState<(typeof blank & { _id?: string }) | null>(null);
   const [error, setError] = useState("");
-
-  const load = () => api<Category[]>("/categories?all=true").then(setCats);
-  useEffect(() => { load(); }, []);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -21,32 +22,29 @@ export default function CategoriesAdmin() {
     setError("");
     const body = { ...edit, keywords: edit.keywords.split(",").map((s) => s.trim()).filter(Boolean), order: Number(edit.order) };
     try {
-      await api(edit._id ? `/categories/${edit._id}` : "/categories", { method: edit._id ? "PUT" : "POST", json: body });
+      const { _id, ...rest } = body;
+      await (_id ? updateCategory({ _id, ...rest }) : createCategory(rest)).unwrap();
       setEdit(null);
-      load();
-      refreshStorefront();
     } catch (err) {
-      setError((err as Error).message);
+      setError(errorMessage(err));
     }
   }
   async function remove(c: Category) {
     if (!confirm(`Delete category “${c.name}”?`)) return;
     try {
-      await api(`/categories/${c._id}`, { method: "DELETE" });
-      load();
-      refreshStorefront();
+      await deleteCategory(c._id).unwrap();
     } catch (err) {
-      alert((err as Error).message);
+      alert(errorMessage(err));
     }
   }
   async function upload(file?: File) {
     if (!file || !edit) return;
-    const fd = new FormData();
-    fd.append("images", file);
-    const res = await fetch(`${API_URL}/uploads`, { method: "POST", body: fd, headers: { Authorization: `Bearer ${session.token}` } });
-    const data = await res.json();
-    if (res.ok) setEdit({ ...edit, image: data.urls[0] });
-    else setError(data.message);
+    try {
+      const { urls } = await uploadImages([file]).unwrap();
+      setEdit({ ...edit, image: urls[0] });
+    } catch (err) {
+      setError(errorMessage(err));
+    }
   }
 
   return (

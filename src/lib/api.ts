@@ -2,6 +2,7 @@
 // so the dashboard can refresh the storefront instantly after edits.
 import { cacheLife, cacheTag } from "next/cache";
 import type { Category, Paged, Product } from "./types";
+import { DEFAULT_DELIVERY, type DeliverySettings } from "./delivery";
 
 const API = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
@@ -62,4 +63,11 @@ export async function getProductSlugs(): Promise<{ slug: string; updatedAt: stri
   cacheLife("hours");
   cacheTag("catalog");
   return get<{ slug: string; updatedAt: string }[]>("/products/slugs", []);
+}
+
+export async function getDeliverySettings(): Promise<DeliverySettings> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
+  return get<DeliverySettings>("/settings/delivery", DEFAULT_DELIVERY);
 }

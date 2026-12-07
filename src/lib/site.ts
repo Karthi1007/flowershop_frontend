@@ -50,8 +50,6 @@ export const site = {
     "Thaipusam garland",
     "Sri Manikandan Petals World",
   ],
-  freeDeliveryAbove: 80,
-  deliveryFee: 12,
 };
 
 export const absoluteUrl = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;

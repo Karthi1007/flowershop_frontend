@@ -3,12 +3,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useCart } from "./CartProvider";
+import { useCart } from "@/store/hooks";
 import { site } from "@/lib/site";
 
 type NavCat = { name: string; slug: string };
 
-export default function Header({ categories }: { categories: NavCat[] }) {
+export default function Header({ categories, deliveryNote }: { categories: NavCat[]; deliveryNote: string }) {
   const { count, setOpen } = useCart();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -41,7 +41,7 @@ export default function Header({ categories }: { categories: NavCat[] }) {
       <div className="bg-maroon-deep text-ivory/90 text-xs md:text-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
           <p className="truncate">
-            <span className="text-marigold">✿</span> Hand-strung in {site.neighbourhood} every morning · Free islandwide delivery above S${site.freeDeliveryAbove}
+            <span className="text-marigold">✿</span> Hand-strung in {site.neighbourhood} every morning · {deliveryNote} · Cash on delivery
           </p>
           <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hidden shrink-0 hover:text-marigold sm:block">📞 {site.phone}</a>
         </div>

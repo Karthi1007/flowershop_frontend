@@ -55,6 +55,8 @@ export type Order = {
   items: { product: string; name: string; image?: string; price: number; quantity: number }[];
   subtotal: number;
   deliveryFee: number;
+  deliveryDistanceKm?: number | null;
+  deliveryRule?: string;
   total: number;
   paymentMethod: string;
   paymentStatus: string;

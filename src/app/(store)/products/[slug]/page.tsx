@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Link from "next/link";
-import { getProduct, getProductSlugs } from "@/lib/api";
+import { getDeliverySettings, getProduct, getProductSlugs } from "@/lib/api";
+import DeliveryChecker from "@/components/DeliveryChecker";
 import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/AddToCart";
@@ -46,7 +47,7 @@ export default function ProductPage({ params }: Props) {
 
 async function ProductDetail({ params }: Props) {
   const { slug } = await params;
-  const data = await getProduct(slug);
+  const [data, delivery] = await Promise.all([getProduct(slug), getDeliverySettings()]);
   if (!data) notFound();
   const { product: p, related } = data;
   const cat = categoryOf(p);
@@ -109,8 +110,10 @@ async function ProductDetail({ params }: Props) {
             ))}
           </dl>
 
+          <div className="mt-6"><DeliveryChecker settings={delivery} subtotal={p.price} /></div>
+
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {[["🌅", "Strung this morning"], ["🛵", "Same-day delivery"], ["💵", "Cash & PayNow"]].map(([i, t]) => (
+            {[["🌅", "Strung this morning"], ["🛵", "Same-day delivery"], ["💵", "Cash on delivery"]].map(([i, t]) => (
               <div key={t} className="flex items-center gap-2 rounded-2xl bg-cream/70 px-4 py-3 text-sm font-medium text-maroon"><span className="text-xl">{i}</span>{t}</div>
             ))}
           </div>

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { getDeliverySettings } from "@/lib/api";
+import { chargeTable } from "@/lib/delivery";
+import { money } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Terms, Delivery & Refund Policy", alternates: { canonical: "/terms" } };
 
-export default function Terms() {
+export default async function Terms() {
+  const delivery = await getDeliverySettings();
   return (
     <div className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="font-display text-5xl font-bold text-maroon">Terms, delivery & refunds</h1>
@@ -11,7 +15,12 @@ export default function Terms() {
         <h2>Delivery</h2>
         <ul>
           <li>Same-day islandwide delivery across Singapore for orders placed before {site.sameDayCutoff}</li>
-          <li>Free islandwide delivery above S${site.freeDeliveryAbove}; a S${site.deliveryFee} fee applies below that</li>
+          <li>
+            Delivery charges depend on the straight-line distance from our {delivery.shopLabel} shop to your postal code:{" "}
+            {chargeTable(delivery).map((r) => `${r.label} – ${r.fee}`).join("; ")}
+            {delivery.freeAboveAmount > 0 ? `; orders of ${money(delivery.freeAboveAmount)} or more are delivered free` : ""}
+          </li>
+          <li>Payment is cash on delivery only</li>
           <li>Delivery slots are a best-effort window; Deepavali, Thaipusam and Valentine’s Day may see slight delays</li>
           <li>Prices are in Singapore dollars (SGD)</li>
         </ul>

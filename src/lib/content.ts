@@ -1,5 +1,6 @@
 import type { FaqItem } from "@/components/Faq";
 import { site } from "./site";
+import { chargeTable, type DeliverySettings } from "./delivery";
 
 export const flowerNames = [
   ["Malli", "மல்லிகை"], ["Rose", "ரோஜா"], ["Orchid", "ஆர்க்கிட்"], ["Sevanthi", "சாமந்தி"], ["Thamarai", "தாமரை"],
@@ -18,10 +19,17 @@ export const occasions = [
   { name: "Anniversary", emoji: "❤️", href: "/shop?occasion=Anniversary" },
 ];
 
-export const homeFaqs: FaqItem[] = [
+export const homeFaqs = (d: DeliverySettings): FaqItem[] => [
   {
     q: "Do you offer same-day flower delivery in Singapore?",
     a: `Yes. Orders placed before ${site.sameDayCutoff} are hand-tied in our ${site.neighbourhood} workshop and delivered the same day, islandwide – from Woodlands to Marina Bay and Jurong to Pasir Ris. Wedding garlands and bridal jada are best booked 2–3 days ahead.`,
+  },
+  {
+    q: "How much is the delivery charge?",
+    a: `Delivery is FREE within ${d.freeRadiusKm} km of our ${d.shopLabel} shop. Further away, the charge depends on distance: ${chargeTable(d)
+      .slice(1)
+      .map((r) => `${r.label}: ${r.fee}`)
+      .join(", ")}.${d.freeAboveAmount > 0 ? ` Orders of S$${d.freeAboveAmount} or more are delivered free anywhere in Singapore.` : ""} Enter your postal code on any product page, in the cart or at checkout to see your exact charge before ordering.`,
   },
   {
     q: "How fresh are your flower garlands?",
@@ -37,7 +45,7 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: "What payment options are available?",
-    a: "You can pay by PayNow or cash on delivery. All prices are in Singapore dollars (SGD) and include GST.",
+    a: "We accept cash on delivery only – pay our delivery rider when your flowers arrive. No online payment is needed. All prices are in Singapore dollars (SGD) and include GST.",
   },
   {
     q: "How do I keep jasmine (malli poo) fresh in Singapore’s heat?",

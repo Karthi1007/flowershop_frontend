@@ -2,9 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { API_URL, api, refreshStorefront, session } from "@/lib/client-api";
-import type { Category, Product } from "@/lib/types";
+import { useState } from "react";
+import { errorMessage, useGetCategoriesQuery, useGetProductByIdQuery, useSaveProductMutation, useUploadImagesMutation } from "@/store/api";
+import type { Product } from "@/lib/types";
 import { Card, PageTitle } from "./ui";
 
 const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
@@ -15,67 +15,58 @@ const blank = {
   isActive: true, isFeatured: false, isBestSeller: false, metaTitle: "", metaDescription: "", keywords: "",
 };
 
+const fromProduct = (p: Product): typeof blank => ({
+  name: p.name, category: typeof p.category === "string" ? p.category : p.category._id, price: String(p.price), mrp: p.mrp ? String(p.mrp) : "",
+  stock: String(p.stock), shortDescription: p.shortDescription || "", description: p.description || "",
+  flowers: p.flowers.join(", "), occasions: p.occasions.join(", "), color: p.color || "", size: p.size || "", images: p.images,
+  isActive: p.isActive ?? true, isFeatured: !!p.isFeatured, isBestSeller: !!p.isBestSeller,
+  metaTitle: p.metaTitle || "", metaDescription: p.metaDescription || "", keywords: (p.keywords || []).join(", "),
+});
+
 export default function ProductForm() {
   const id = useSearchParams().get("id");
   const router = useRouter();
-  const [cats, setCats] = useState<Category[]>([]);
+  const { data: cats = [] } = useGetCategoriesQuery({ all: true });
+  const { data: product } = useGetProductByIdQuery(id!, { skip: !id });
+  const [saveProduct, { isLoading: busy }] = useSaveProductMutation();
+  const [uploadImages, { isLoading: uploading }] = useUploadImagesMutation();
   const [f, setF] = useState(blank);
-  const [busy, setBusy] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    api<Category[]>("/categories?all=true").then((c) => {
-      setCats(c);
-      setF((prev) => (prev.category ? prev : { ...prev, category: c[0]?._id || "" }));
-    });
-    if (id)
-      api<Product>(`/products/id/${id}`).then((p) =>
-        setF({
-          name: p.name, category: typeof p.category === "string" ? p.category : p.category._id, price: String(p.price), mrp: p.mrp ? String(p.mrp) : "",
-          stock: String(p.stock), shortDescription: p.shortDescription || "", description: p.description || "",
-          flowers: p.flowers.join(", "), occasions: p.occasions.join(", "), color: p.color || "", size: p.size || "", images: p.images,
-          isActive: p.isActive ?? true, isFeatured: !!p.isFeatured, isBestSeller: !!p.isBestSeller,
-          metaTitle: p.metaTitle || "", metaDescription: p.metaDescription || "", keywords: (p.keywords || []).join(", "),
-        })
-      );
-  }, [id]);
+  // Fill the form once the product (edit) or categories (new) arrive from the store
+  if (product && loadedId !== product._id) {
+    setLoadedId(product._id);
+    setF(fromProduct(product));
+  } else if (!f.category && cats[0] && (!id || loadedId)) {
+    setF({ ...f, category: cats[0]._id });
+  }
 
   const set = (k: keyof typeof blank) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setF({ ...f, [k]: e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value });
 
   async function upload(files: FileList | null) {
     if (!files?.length) return;
-    setUploading(true);
     try {
-      const fd = new FormData();
-      Array.from(files).forEach((file) => fd.append("images", file));
-      const res = await fetch(`${API_URL}/uploads`, { method: "POST", body: fd, headers: { Authorization: `Bearer ${session.token}` } });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message);
-      setF((prev) => ({ ...prev, images: [...prev.images, ...data.urls] }));
+      const { urls } = await uploadImages(Array.from(files)).unwrap();
+      setF((prev) => ({ ...prev, images: [...prev.images, ...urls] }));
     } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setUploading(false);
+      setError(errorMessage(e));
     }
   }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
     setError("");
     const body = {
       ...f, price: Number(f.price), mrp: f.mrp ? Number(f.mrp) : undefined, stock: Number(f.stock),
       flowers: list(f.flowers), occasions: list(f.occasions), keywords: list(f.keywords),
     };
     try {
-      await api(id ? `/products/${id}` : "/products", { method: id ? "PUT" : "POST", json: body });
-      await refreshStorefront();
+      await saveProduct({ id, body }).unwrap();
       router.push("/admin/products");
     } catch (err) {
-      setError((err as Error).message);
-      setBusy(false);
+      setError(errorMessage(err));
     }
   }
 

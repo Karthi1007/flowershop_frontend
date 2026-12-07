@@ -1,22 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
-import { api } from "@/lib/client-api";
+import { useDeleteEnquiryMutation, useGetEnquiriesQuery, useUpdateEnquiryMutation } from "@/store/api";
 import type { Enquiry } from "@/lib/types";
 import { Card, Empty, PageTitle, StatusPill } from "@/components/admin/ui";
 
 export default function EnquiriesAdmin() {
-  const [items, setItems] = useState<Enquiry[] | null>(null);
-  const load = () => api<Enquiry[]>("/enquiries").then(setItems);
-  useEffect(() => { load(); }, []);
+  const { data: items } = useGetEnquiriesQuery();
+  const [updateEnquiry] = useUpdateEnquiryMutation();
+  const [deleteEnquiry] = useDeleteEnquiryMutation();
 
   async function setStatus(e: Enquiry, status: string) {
-    await api(`/enquiries/${e._id}`, { method: "PATCH", json: { status } });
-    load();
+    await updateEnquiry({ id: e._id, status });
   }
   async function remove(e: Enquiry) {
     if (!confirm("Delete this enquiry?")) return;
-    await api(`/enquiries/${e._id}`, { method: "DELETE" });
-    load();
+    await deleteEnquiry(e._id);
   }
 
   return (

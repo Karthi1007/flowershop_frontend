@@ -1,39 +1,28 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { api, session, type SessionUser } from "@/lib/client-api";
+import { useState } from "react";
+import { errorMessage, useLoginMutation, useMyOrdersQuery, useRegisterMutation } from "@/store/api";
+import { useSession } from "@/store/hooks";
 import { STATUS_LABEL, money } from "@/lib/format";
-import type { Order } from "@/lib/types";
 
 export default function Account() {
-  const [user, setUser] = useState<SessionUser | null>(null);
+  const { user, signIn, signOut } = useSession();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "" });
-  const [orders, setOrders] = useState<Order[]>([]);
+  const { data: orders = [] } = useMyOrdersQuery(undefined, { skip: !user });
+  const [login, loginState] = useLoginMutation();
+  const [register, registerState] = useRegisterMutation();
+  const busy = loginState.isLoading || registerState.isLoading;
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    const sync = () => setUser(session.user);
-    sync();
-    window.addEventListener("pw-session", sync);
-    return () => window.removeEventListener("pw-session", sync);
-  }, []);
-  useEffect(() => {
-    if (user) api<Order[]>("/orders/mine").then(setOrders).catch(() => {});
-  }, [user]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
     setError("");
     try {
-      const res = await api<{ token: string; user: SessionUser }>(`/auth/${mode}`, { method: "POST", json: form });
-      session.set(res.token, res.user);
+      const res = await (mode === "login" ? login({ email: form.email, password: form.password }) : register(form)).unwrap();
+      signIn(res.token, res.user);
     } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
+      setError(errorMessage(err));
     }
   }
 
@@ -48,7 +37,7 @@ export default function Account() {
             </div>
             <div className="flex gap-2">
               {user.role === "admin" && <Link href="/admin" className="btn btn-gold">Open dashboard</Link>}
-              <button onClick={() => session.clear()} className="btn btn-outline text-maroon">Log out</button>
+              <button onClick={signOut} className="btn btn-outline text-maroon">Log out</button>
             </div>
           </div>
           <h2 className="mt-12 font-display text-3xl font-bold text-maroon">My orders</h2>
